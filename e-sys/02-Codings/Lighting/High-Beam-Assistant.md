@@ -1,52 +1,50 @@
-**English** | [Русский](High-Beam-Assistant.ru.md)
-
 # High Beam Assistant (5AC)
 
 > [!IMPORTANT]
-> **KAFAS2, FEM_BODY, HU_NBT** — requires a KAFAS2 camera and option 5AC.
-> After changing the FA, you must recalculate the FP and code all related
-> ECUs.
+> **KAFAS2, FEM_BODY, HU_NBT** — требуется камера KAFAS2 и опция 5AC.
+> После изменения FA обязательно пересчитать FP и закодировать все
+> связанные блоки.
 
 ---
 
-## Activating 5AC (VO Coding)
+## Активация 5AC (VO Coding)
 
-### Procedure for F-series
+### Процедура для F-серии
 
 ```text
-1. Open the vehicle FA in E-Sys
-2. Remove option 5AP (if present)
-3. Add option 5AC
-4. Click "Calculate FP"
-5. Code the ECUs: FEM_BODY, FLA/KAFAS2
+1. Открыть FA автомобиля в E-Sys
+2. Удалить опцию 5AP (если присутствует)
+3. Добавить опцию 5AC
+4. Нажать «Calculate FP»
+5. Закодировать блоки: FEM_BODY, FLA/KAFAS2
 ```
 
 > [!NOTE]
-> It is also recommended to activate Variable Light Distribution
-> (remove 8S4 from the FA → VO code FEM_BODY) for the Active High Beam
-> Assistant to work fully.
+> Рекомендуется также активировать Variable Light Distribution
+> (удалить 8S4 из FA → VO Code FEM_BODY) для полноценной работы
+> Active High Beam Assistant.
 
 > [!WARNING]
-> Glare-free high beams require adaptive headlights. If KAFAS2 has
-> `CAR_WITH_AHL_CURVE_LIGHTS = no_AHL (00)`, the function will most likely
-> not work. On the F30, `GLAREFREE_HIGHBEAM_ENABLED = 00` from the factory.
+> Бесслепящий дальний свет требует адаптивных фар. Если в KAFAS2
+> `CAR_WITH_AHL_CURVE_LIGHTS = no_AHL (00)`, функция, скорее всего,
+> не заработает. Для F30 с завода `GLAREFREE_HIGHBEAM_ENABLED = 00`.
 
 ---
 
-## High Beam Activation Speed
+## Скорость срабатывания дальнего света
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KAFAS2 → 3050
-Parameters:
-- SPEED_SWITCHING_HIGH_BEAMS_ON → 28  // High beams on at 40 km/h (HEX, default: 28 for all markets)
-- SPEED_SWITCHING_HIGH_BEAMS_OFF → 1E // High beams off at 30 km/h (HEX, default: 1E)
+Блок: KAFAS2 → 3050
+Параметры:
+- SPEED_SWITCHING_HIGH_BEAMS_ON → 28  // Включение дальнего при 40 км/ч (HEX, default: 28 для всех рынков)
+- SPEED_SWITCHING_HIGH_BEAMS_OFF → 1E // Выключение дальнего при 30 км/ч (HEX, default: 1E)
 ```
 
-### Speed values
+### Таблица значений скорости
 
-| HEX | km/h |
+| HEX | км/ч |
 | :-- | :--- |
 | 14  | 20   |
 | 1E  | 30   |
@@ -56,43 +54,44 @@ Parameters:
 
 ---
 
-## HBA Parameters in FEM_BODY
+## Параметры HBA в FEM_BODY
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3050
-Parameters:
-- C_HBA_ENA_V_HI → user   // HBA activation speed (HEX, km/h)
-- C_HBA_ENA_V_LO → user   // HBA deactivation speed (HEX, km/h)
-- C_HBA_HGWY_V_HI → 8C    // Enter Highway Mode at 140 km/h (default: 8C)
-- C_HBA_HGWY_V_LO → 5A    // Exit Highway Mode at 90 km/h (default: 5A)
+Блок: FEM_BODY → 3050
+Параметры:
+- C_HBA_ENA_V_HI → user   // Скорость активации HBA (HEX, км/ч)
+- C_HBA_ENA_V_LO → user   // Скорость деактивации HBA (HEX, км/ч)
+- C_HBA_HGWY_V_HI → 8C    // Вход в Highway Mode при 140 км/ч (default: 8C)
+- C_HBA_HGWY_V_LO → 5A    // Выход из Highway Mode при 90 км/ч (default: 5A)
 ```
 
 ---
 
-## Enabling FLA via the Interface
+## Включение FLA через интерфейс
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KAFAS2 → 3015
-Parameters:
-- FLA_ON_OFF → FLA_on // Enable the FLA function (default: FLA_on = 01)
+Блок: KAFAS2 → 3015
+Параметры:
+- FLA_ON_OFF → FLA_on // Включение функции FLA (default: FLA_on = 01)
 ```
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error          | How to check / Solution                                     |
-| :----------------------- | :---------------------------------------------------------- |
-| 5AC does not activate    | Check the KAFAS2 camera, option 5AC in the FA, the coding   |
-| High beams do not switch | Check the speed, oncoming traffic, that the camera is clean |
-| KAFAS error              | Calibrate the camera via service functions                  |
+| Проблема / Ошибка        | Как проверить настройку / Решение                          |
+| :----------------------- | :--------------------------------------------------------- |
+| 5AC не активируется      | Проверить наличие камеры KAFAS2, опцию 5AC в FA, кодировку |
+| Дальний не переключается | Проверить скорость, встречный транспорт, чистоту камеры    |
+| Ошибка в KAFAS           | Выполнить калибровку камеры через сервисные функции        |
 
 ---
 
 > [!WARNING]
-> After changing the FA (VO coding), all previous FDL codings in the
-> affected ECUs are reset to factory values. Do VO coding before FDL coding.
+> После изменения FA (VO Coding) все ранее выполненные FDL-кодировки
+> в затронутых блоках будут сброшены до заводских значений. Выполняйте
+> VO Coding перед FDL Coding.

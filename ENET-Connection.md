@@ -1,35 +1,33 @@
-**English** | [Русский](ENET-Connection.ru.md)
-
 # ENET Connection
 
 > [!IMPORTANT]
-> **ENET cable (OBD-II → RJ45)** — the physical connection to the vehicle bus.
-> A stable battery supply of ≥ 12.5 V is required.
+> **ENET-кабель (OBD-II → RJ45)** — физическое подключение к шине автомобиля.
+> Требуется стабильное питание АКБ ≥ 12.5 В.
 
 ---
 
-## Connection Procedure
+## Порядок подключения
 
-1. Switch on the ignition or start the engine
-2. Wait 30 seconds (MOST/FlexRay bus initialization)
-3. Plug the OBD connector into the vehicle
-4. Wait 30 seconds (interface detection)
-5. Connect the ENET cable to the laptop (RJ45)
+1. Включить зажигание или завести автомобиль
+2. Подождать 30 секунд (инициализация шин MOST/FlexRay)
+3. Подключить OBD-разъём к автомобилю
+4. Подождать 30 секунд (определение интерфейса)
+5. Подключить ENET к ноутбуку (RJ45)
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error         | How to check / Solution                                |
-| :---------------------- | :----------------------------------------------------- |
-| Does not connect        | Check the cable and ignition, restart E-Sys            |
-| "No response from ECUs" | Wait 60 s, check that the battery is > 12.5 V          |
-| Frequent disconnects    | Disable USB power saving, use a good-quality cable     |
-| Functions are blocked   | Check the ignition status and the battery charge level |
+| Проблема / Ошибка       | Как проверить настройку / Решение                                |
+| :---------------------- | :--------------------------------------------------------------- |
+| Не подключается         | Проверить кабель, зажигание, перезапустить E-Sys                 |
+| «No response from ECUs» | Подождать 60 сек, проверить АКБ > 12.5 В                         |
+| Частые разрывы связи    | Отключить энергосбережение USB, использовать качественный кабель |
+| Блокировка функций      | Проверить статус зажигания, уровень заряда АКБ                   |
 
 ---
 
 > [!WARNING]
-> Do not disconnect the ENET cable during read/write operations — this may
-> cause an irreversible ECU error. Always connect a battery charger during
-> long sessions.
+> Не отключайте ENET-кабель во время операций чтения/записи — возможна
+> необратимая ошибка блока управления. Всегда подключайте зарядное
+> устройство к АКБ при длительных сессиях.

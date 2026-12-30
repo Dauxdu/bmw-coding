@@ -1,111 +1,109 @@
-**English** | [Русский](Trunk-HKL.ru.md)
-
 # Trunk (HKL / HKFM)
 
 > [!IMPORTANT]
-> **HKFM, HKL, FEM_BODY** — HKFM = tailgate drive module;
-> HKL = tailgate controller; FEM_BODY = Comfort Access delays.
+> **HKFM, HKL, FEM_BODY** — HKFM = модуль привода багажника;
+> HKL = контроллер крышки; FEM_BODY = задержки Comfort Access.
 
 ---
 
-## Smooth Trunk Opening (No Bump)
+## Плавное открытие багажника (без удара)
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HKFM → 3010
-Parameters:
-- DREHZAL_SEGMENT_OEFF → 50 58 58 58 58 58 58 58 45 // Smooth opening without a bump
+Блок: HKFM → 3010
+Параметры:
+- DREHZAL_SEGMENT_OEFF → 50 58 58 58 58 58 58 58 45 // Плавное открытие без удара
 ```
 
 ---
 
-## Smooth Trunk Closing (No Bump)
+## Плавное закрытие багажника (без удара)
 
-### Parameter settings for F-series
-
-```text
-ECU: HKFM → 3010
-Parameters:
-- DREHZAL_SEGMENT_SCHL → 20 30 58 58 58 58 58 58 45 // Smooth closing without a bump
-```
-
-> [!NOTE]
-> The 9-byte array sets the drive speed profile for each segment of travel.
-> Changing the first bytes affects the start/end section.
-
----
-
-## Closing the Trunk from the Cabin Button and the Key
-
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HKFM → 3010
-Parameters:
-- SCH_FBD → aktiv      // Close the trunk with the key button
-- SCH_TOEHKI → aktiv   // Close the trunk with the cabin button (driver's footwell)
-- TASTER_FBD → aktiv   // Required for SCH_FBD and SCH_TOEHKI to work
+Блок: HKFM → 3010
+Параметры:
+- DREHZAL_SEGMENT_SCHL → 20 30 58 58 58 58 58 58 45 // Плавное закрытие без удара
 ```
 
 > [!NOTE]
-> `TASTER_FBD` is required. Without it, `SCH_FBD` and `SCH_TOEHKI`
-> will not activate.
+> Массив из 9 байт задаёт профиль скорости привода на каждом сегменте
+> хода. Изменение первых байт влияет на начальный/конечный участок.
 
 ---
 
-## Closing the Trunk Without Delay (Cabin Button / Key)
+## Закрытие багажника с кнопки в салоне и с ключа
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HKL → 3010
-Parameters:
-- HKL_ROCKERSWITCHPOS2_LONGPRESS_CLOSE → 00            // No hold required (cabin button)
-- HKL_ROCKERSWITCHPOS2_DELAY_CLOSE → 00, 00            // No delay (cabin button)
-- HKL_REMOTECONTROLLIFTGATEBUTTON_LONGPRESS_CLOSE → 00 // No hold required (key)
-- HKL_REMOTECONTROLLIFTGATEBUTTON_DELAY_CLOSE → 00, 00 // No delay (key)
+Блок: HKFM → 3010
+Параметры:
+- SCH_FBD → aktiv      // Закрытие багажника кнопкой на ключе
+- SCH_TOEHKI → aktiv   // Закрытие багажника кнопкой в салоне (ноги водителя)
+- TASTER_FBD → aktiv   // Обязательный параметр для работы SCH_FBD и SCH_TOEHKI
+```
+
+> [!NOTE]
+> Параметр `TASTER_FBD` является обязательным. Без него `SCH_FBD`
+> и `SCH_TOEHKI` не активируются.
+
+---
+
+## Закрытие багажника без задержки (кнопка салона / ключ)
+
+### Настройка параметров для F-серии
+
+```text
+Блок: HKL → 3010
+Параметры:
+- HKL_ROCKERSWITCHPOS2_LONGPRESS_CLOSE → 00            // Без удержания (кнопка салона)
+- HKL_ROCKERSWITCHPOS2_DELAY_CLOSE → 00, 00            // Без задержки (кнопка салона)
+- HKL_REMOTECONTROLLIFTGATEBUTTON_LONGPRESS_CLOSE → 00 // Без удержания (ключ)
+- HKL_REMOTECONTROLLIFTGATEBUTTON_DELAY_CLOSE → 00, 00 // Без задержки (ключ)
 ```
 
 ---
 
-## Comfort Control from the Key
+## Комфортное управление с ключа
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HKL → 3010
-Parameters:
-- KOMFORT_OEFFNEN_HKL → aktiv       // Open by long-pressing "Unlock" on the key
-- KOMFORT_SCHLIESSEN_HKL → aktiv    // Close by long-pressing "Lock" on the key
-- FUNKTION_FBD_SCHLIESSEN_2 → aktiv // Close with a single press of the key button
-- FUNKTION_TOEHKI → aktiv           // Close with the button in the driver's footwell
+Блок: HKL → 3010
+Параметры:
+- KOMFORT_OEFFNEN_HKL → aktiv       // Открытие долгим нажатием «Открыть» на ключе
+- KOMFORT_SCHLIESSEN_HKL → aktiv    // Закрытие долгим нажатием «Закрыть» на ключе
+- FUNKTION_FBD_SCHLIESSEN_2 → aktiv // Закрытие одним нажатием кнопки на ключе
+- FUNKTION_TOEHKI → aktiv           // Закрытие кнопкой в ногах водителя
 ```
 
 ---
 
-## Reducing the Opening Delay from the Key
+## Уменьшение задержки открытия с ключа
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 30D0
-Parameters:
-- RC_TIME_DELAY_BOOTLID → lower Werte // Reduce the trunk opening delay from the key
+Блок: FEM_BODY → 30D0
+Параметры:
+- RC_TIME_DELAY_BOOTLID → lower Werte // Уменьшение задержки открытия багажника с ключа
 ```
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error               | How to check / Solution                                           |
-| :---------------------------- | :---------------------------------------------------------------- |
-| Smooth closing does not work  | Check the HKL calibration, run the drive adaptation               |
-| Cabin button does not respond | Check SCH_TOEHKI + TASTER_FBD and that the physical button exists |
-| Delay when opening from key   | Decrease RC_TIME_DELAY_BOOTLID in FEM_BODY                        |
+| Проблема / Ошибка             | Как проверить настройку / Решение                            |
+| :---------------------------- | :----------------------------------------------------------- |
+| Не работает плавное закрытие  | Проверить калибровку HKL, выполнить адаптацию привода        |
+| Кнопка в салоне не реагирует  | Проверить SCH_TOEHKI + TASTER_FBD, наличие физической кнопки |
+| Задержка при открытии с ключа | Уменьшить RC_TIME_DELAY_BOOTLID в FEM_BODY                   |
 
 ---
 
 > [!WARNING]
-> After changes to HKFM/HKL, run the tailgate mechanism adaptation via
-> E-Sys service functions (Service Functions → HKL → Adaptation).
+> После изменений в HKFM/HKL выполнить адаптацию механизма багажника
+> через сервисные функции E-Sys (Service Functions → HKL → Adaptation).

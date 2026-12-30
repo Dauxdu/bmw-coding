@@ -1,134 +1,132 @@
-**English** | [Русский](iDrive-Features.ru.md)
-
 # iDrive Features
 
 > [!IMPORTANT]
-> **HU_NBT, HU_CIC, CMB_MEDIA** — depending on the head unit generation.
-> Not all HU_CIC parameters work on HU_NBT and vice versa.
+> **HU_NBT, HU_CIC, CMB_MEDIA** — в зависимости от поколения ГУ.
+> Не все параметры HU_CIC работают на HU_NBT и наоборот.
 
 ---
 
-## Tire Temperature and Pressure in iDrive
+## Температура и давление шин в iDrive
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_NBT → 3001
-Parameters:
-- RDC_DRUCK_TEMP → druck_und_temperatur // Tire temperature + pressure (default: druck)
+Блок: HU_NBT → 3001
+Параметры:
+- RDC_DRUCK_TEMP → druck_und_temperatur // Температура + давление шин (default: druck)
 ```
 
 > [!NOTE]
-> Requires pressure sensors with temperature support (option 2VB).
+> Требует датчиков давления с поддержкой температуры (опция 2VB).
 
 ---
 
-## Voice Control
+## Голосовое управление
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: CMB_MEDIA → 3000
-Parameters:
-- SYS_EIN_AUS → aktiv // Basic voice recognition
+Блок: CMB_MEDIA → 3000
+Параметры:
+- SYS_EIN_AUS → aktiv // Базовое голосовое распознавание
 
-ECU: HU_NBT → 3003
-Parameters:
-- CE_DEVICE_SPEECH_RECONGNITION → aktiv // Siri Eyes-Free (hold the voice button)
+Блок: HU_NBT → 3003
+Параметры:
+- CE_DEVICE_SPEECH_RECONGNITION → aktiv // Siri Eyes-Free (удержание кнопки голоса)
 ```
 
 ---
 
-## Route and Navigation
+## Маршрут и навигация
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_NBT → 3000
-Parameters:
-- ROUTE_FLIGHT → aktiv               // "Route preview" simulator — Part 1
-- NAVI_SCROLLING_ALONG_ROUTE → aktiv // Route simulator — Part 2
-- NAVI_ROAD_PREVIEW → aktiv          // "Route Info" (list of maneuvers)
-- NAVI_AUTOZOOM → aktiv              // Auto-zoom when approaching a turn
+Блок: HU_NBT → 3000
+Параметры:
+- ROUTE_FLIGHT → aktiv               // Симулятор маршрута «Route preview» — Part 1
+- NAVI_SCROLLING_ALONG_ROUTE → aktiv // Симулятор маршрута — Part 2
+- NAVI_ROAD_PREVIEW → aktiv          // «Route Info» (список манёвров)
+- NAVI_AUTOZOOM → aktiv              // Авто-зум при приближении к повороту
 
-ECU: HU_NBT → 3001
-Parameters:
-- NAVI_TRIP_IMPORT → aktiv // Import a route via USB
+Блок: HU_NBT → 3001
+Параметры:
+- NAVI_TRIP_IMPORT → aktiv // Импорт маршрута через USB
 ```
 
 ---
 
-## Showing the Full SMS Text
+## Отображение SMS целиком
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_NBT → 3003
-Parameters:
-- PIM_Driving_Text → Whole_text // Full SMS message (default: up_to_three_lines)
+Блок: HU_NBT → 3003
+Параметры:
+- PIM_Driving_Text → Whole_text // Полное сообщение SMS (default: up_to_three_lines)
 ```
 
 ---
 
-## Ringtone and Inband Ringing
+## Рингтон и Inband Ringing
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: CMB_MEDIA → 3001
-Parameters:
-- INBAND_RINGING → aktiv   // Phone's own ringtone (works on iPhone, not on Android)
-- RINGTONE → ring_tone2    // Ringtone choice (if Inband Ringing is off)
+Блок: CMB_MEDIA → 3001
+Параметры:
+- INBAND_RINGING → aktiv   // Рингтон с телефона (работает на iPhone, не на Android)
+- RINGTONE → ring_tone2    // Выбор рингтона (если Inband Ringing выключен)
 ```
 
 ---
 
-## Maximum Volume on Startup
+## Максимальная громкость при запуске
 
-### Parameter settings for F-series (HU_CIC)
+### Настройка параметров для F-серии (HU_CIC)
 
 ```text
-ECU: HU_CIC → 3002
-Parameters:
-- VOL_MAX_ON → 32 // Volume up to 100% on startup (default: 19 = 25%)
+Блок: HU_CIC → 3002
+Параметры:
+- VOL_MAX_ON → 32 // Громкость до 100% при запуске (default: 19 = 25%)
 ```
 
 ---
 
-## Developer Menu
+## Меню разработчика
 
-### Parameter settings for F-series (HU_CIC)
+### Настройка параметров для F-серии (HU_CIC)
 
 ```text
-ECU: HU_CIC → 3000
-Parameters:
-- ENTWICKLER_MENUE → aktiv // Developer menu in settings (Build/Date/Versions)
+Блок: HU_CIC → 3000
+Параметры:
+- ENTWICKLER_MENUE → aktiv // Меню разработчика в настройках (Build/Date/Versions)
 ```
 
 ---
 
-## Service History
+## История сервисного обслуживания
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_NBT / HU_CIC → 3000
-Parameters:
-- SERVICE_HISTORY → aktiv // Dealer service history in iDrive (default: nicht_aktiv)
+Блок: HU_NBT / HU_CIC → 3000
+Параметры:
+- SERVICE_HISTORY → aktiv // История ТО у дилера в iDrive (default: nicht_aktiv)
 ```
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error             | How to check / Solution                         |
-| :-------------------------- | :---------------------------------------------- |
-| Tire temperature not shown  | Check RDC_DRUCK_TEMP and that 2VB sensors exist |
-| Voice control does not work | Check SYS_EIN_AUS and that a microphone exists  |
-| Route does not import       | Check NAVI_TRIP_IMPORT and the file format      |
+| Проблема / Ошибка                | Как проверить настройку / Решение              |
+| :------------------------------- | :--------------------------------------------- |
+| Температура шин не отображается  | Проверить RDC_DRUCK_TEMP, наличие датчиков 2VB |
+| Голосовое управление не работает | Проверить SYS_EIN_AUS, наличие микрофона       |
+| Маршрут не импортируется         | Проверить NAVI_TRIP_IMPORT, формат файла       |
 
 ---
 
 > [!WARNING]
-> Not all HU_CIC parameters are compatible with HU_NBT. Check the head
-> unit type before coding.
+> Не все параметры HU_CIC совместимы с HU_NBT. Проверяйте тип
+> головного устройства перед кодированием.

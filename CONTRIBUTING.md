@@ -1,14 +1,10 @@
-**English** | [Русский](CONTRIBUTING.ru.md)
+# Руководство по внесению изменений
 
-# Contributing
-
-1. Test on your own vehicle
-2. Specify:
-   - Model (F30, G20, etc.)
-   - Model year
-   - Firmware version
-3. Add screenshots
-4. Describe possible problems
-5. Keep both languages in sync: every `Name.md` (English) has a
-   `Name.ru.md` (Russian) next to it. If you can only write one language,
-   say so in the PR and the other will be added later.
+1. Тестируйте на своем автомобиле
+2. Указывайте:
+   - Модель (F30, G20 и др.)
+   - Год выпуска
+   - Версию прошивки
+3. Добавляйте скриншоты
+4. Описывайте возможные проблемы
+5. Пишите документацию на русском языке.

@@ -1,5 +1,3 @@
-**English** | [Русский](Sport-Mode.ru.md)
-
 # Sport Mode & Driving Modes
 
 > [!IMPORTANT]
@@ -8,139 +6,140 @@
 
 ---
 
-## Sport Auto Transmission
+## Спортивная логика АКПП (Sport Auto Transmission)
 
-### VO coding for F-series
+### VO Coding для F-серии
 
 ```text
-1. Open the vehicle FA in E-Sys
-2. Change option 205 → 2TB
-3. Click "Calculate FP"
-4. Code the ECUs: EGS, ICM, KOMBI
+1. Открыть FA автомобиля в E-Sys
+2. Изменить опцию 205 → 2TB
+3. Нажать «Calculate FP»
+4. Закодировать блоки: EGS, ICM, KOMBI
 ```
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: ICM → 3000
-Parameters:
-- IcmKod_B_S2TBA → verbaut               // Sport automatic transmission logic (default: nicht_verbaut)
-- ICMKOD_B_SPORTLENKUNG → aktiv          // Sport+ mode (default: nicht_aktiv)
-- ICMKOD_B_InitEco → verbaut             // Eco Pro by default on start (default: nicht_verbaut)
-- ICMKOD_B_SPORTINDIVIDUALISIERBAR → ein // Sport configuration in iDrive — Part 2 (default: aus)
-- C_Abstandsstufe_init → Stufe_1         // Minimum ACC distance on start (default: Stufe_4)
+Блок: ICM → 3000
+Параметры:
+- IcmKod_B_S2TBA → verbaut               // Спортивная логика АКПП (default: nicht_verbaut)
+- ICMKOD_B_SPORTLENKUNG → aktiv          // Режим Sport+ (default: nicht_aktiv)
+- ICMKOD_B_InitEco → verbaut             // Eco Pro по умолчанию при запуске (default: nicht_verbaut)
+- ICMKOD_B_SPORTINDIVIDUALISIERBAR → ein // Настройка Sport в iDrive — Part 2 (default: aus)
+- C_Abstandsstufe_init → Stufe_1         // Минимальная дистанция ACC при запуске (default: Stufe_4)
 
-ECU: EGS → 3000
-Parameters:
-- Sportschalter → aktiv      // Sport shift logic
-- Sportschalter_alt → aktiv  // Sport shift logic (alternative)
-- Applikation_LC → aktiv     // Launch Control (requires 2TB in the FA)
+Блок: EGS → 3000
+Параметры:
+- Sportschalter → aktiv      // Спортивная логика переключений
+- Sportschalter_alt → aktiv  // Спортивная логика (альтернативный)
+- Applikation_LC → aktiv     // Launch Control (требует 2TB в FA)
 ```
 
-### Parameter settings for G-series
+### Настройка параметров для G-серии
 
 ```text
-ECU: BDC_BODY → 3221
-Parameters:
-- FesSportWorldMode1 → SportExpert     // Sport+ mode (G)
-- FesComfortWorldMode1 → ComfortPlus   // Comfort+ mode (G)
-- FesEcoWorldMode1 → ecoproplus        // Eco Pro+ mode (G)
-- FesPiaDefaultLastUserMode → 04       // Default mode (01=Sport, 04=Comfort, 07=EcoPro)
+Блок: BDC_BODY → 3221
+Параметры:
+- FesSportWorldMode1 → SportExpert     // Режим Sport+ (G)
+- FesComfortWorldMode1 → ComfortPlus   // Режим Comfort+ (G)
+- FesEcoWorldMode1 → ecoproplus        // Режим Eco Pro+ (G)
+- FesPiaDefaultLastUserMode → 04       // Режим по умолчанию (01=Sport, 04=Comfort, 07=EcoPro)
 
-ECU: HU_MGU → 3000
-Parameters:
-- FES_SPORT_EXPERT → aktiv   // Sport+ menu item (G)
-- FES_COMFORT_PLUS → aktiv   // Comfort+ menu item (G)
-- FES_ECO_PLUS → aktiv       // Eco Pro+ menu item (G)
-```
-
-> [!NOTE]
-> Sport Auto Transmission provides later upshifts, earlier downshifts and
-> a more aggressive throttle response. It also activates Sport+ mode.
-
----
-
-## Sport Configuration in iDrive
-
-### Parameter settings for F-series
-
-```text
-ECU: HU_NBT → 3000
-Parameters:
-- Macro_fds → popup_and_config // Sport mode configuration in iDrive (default: popup_only)
-```
-
----
-
-## Disabling Regenerative Charging (IGR)
-
-### Parameter settings for F-series
-
-```text
-ECU: DME → 3000
-Parameters:
-- IGR → werte=00 // Regeneration off, battery charges to 100% (default: ~80%)
+Блок: HU_MGU → 3000
+Параметры:
+- FES_SPORT_EXPERT → aktiv   // Пункт Sport+ в меню (G)
+- FES_COMFORT_PLUS → aktiv   // Пункт Comfort+ в меню (G)
+- FES_ECO_PLUS → aktiv       // Пункт Eco Pro+ в меню (G)
 ```
 
 > [!NOTE]
-> By default the battery is charged to ~80%, leaving 20% for regeneration.
-> Disabling it = charging to 100%, but about +3% fuel consumption.
+> Sport Auto Transmission обеспечивает более поздние переключения на
+> повышенную, более ранние сбросы на пониженную и агрессивную реакцию
+> на педаль газа. Также активирует режим Sport+.
 
 ---
 
-## Coasting in Eco Pro (Segeln / Sailing)
+## Настройка Sport в iDrive
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY
-Parameters:
-- SEGELN_ENABLE → aktiv // Coasting — Part 1
+Блок: HU_NBT → 3000
+Параметры:
+- Macro_fds → popup_and_config // Настройка Sport-режима в iDrive (default: popup_only)
+```
 
-ECU: HU_NBT
-Parameters:
-- EFF_DYN_SAILING → aktiv // Coasting — Part 2 (item in the Eco Pro settings)
+---
 
-ECU: ICM
-Parameters:
-- C_Segeln_vorhanden → enable // Coasting — Part 3
+## Отключение рекуперации (IGR)
 
-ECU: EGS
-Parameters:
-- Segeln → aktiv // Coasting — Part 4
+### Настройка параметров для F-серии
+
+```text
+Блок: DME → 3000
+Параметры:
+- IGR → werte=00 // Рекуперация отключена, АКБ заряжается до 100% (default: ~80%)
 ```
 
 > [!NOTE]
-> Automatic transmission only. Code all 4 ECUs. In Eco Pro, when you lift
-> off the throttle at ~50–160 km/h, the transmission disengages and the car
-> coasts.
+> По умолчанию АКБ заряжается до ~80%, оставляя 20% для рекуперации.
+> Отключение = заряд до 100%, но +~3% к расходу топлива.
 
 ---
 
-## Sport Displays (HU_CIC)
+## Режим наката в Eco Pro (Segeln / Sailing)
 
-### Parameter settings for F-series (without navigation)
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_CIC → 3000
-Parameters:
-- EFF_DYN_SPORT_CID → aktiv  // Sport displays in iDrive without navigation
-- EFF_DYN_SPORT_UNIT → aktiv // Units in the sport displays
+Блок: FEM_BODY
+Параметры:
+- SEGELN_ENABLE → aktiv // Режим наката — Part 1
+
+Блок: HU_NBT
+Параметры:
+- EFF_DYN_SAILING → aktiv // Режим наката — Part 2 (пункт в настройках Eco Pro)
+
+Блок: ICM
+Параметры:
+- C_Segeln_vorhanden → enable // Режим наката — Part 3
+
+Блок: EGS
+Параметры:
+- Segeln → aktiv // Режим наката — Part 4
+```
+
+> [!NOTE]
+> Только для АКПП. Кодировать все 4 блока. В Eco Pro при отпускании
+> газа на скорости ~50–160 км/ч коробка размыкается и машина катится
+> накатом.
+
+---
+
+## Спортивные дисплеи (HU_CIC)
+
+### Настройка параметров для F-серии (без навигации)
+
+```text
+Блок: HU_CIC → 3000
+Параметры:
+- EFF_DYN_SPORT_CID → aktiv  // Спортивные дисплеи на iDrive без навигации
+- EFF_DYN_SPORT_UNIT → aktiv // Единицы измерения в спортивных дисплеях
 ```
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error              | How to check / Solution                                        |
-| :--------------------------- | :------------------------------------------------------------- |
-| Modes do not switch          | Check the button, ICMKOD_B_SPORTLENKUNG, firmware version      |
-| Transmission logic unchanged | Make sure ICM + EGS are coded, run the transmission adaptation |
-| Launch Control does not work | Check Applikation_LC and that 2TB is in the FA                 |
+| Проблема / Ошибка          | Как проверить настройку / Решение                             |
+| :------------------------- | :------------------------------------------------------------ |
+| Режимы не переключаются    | Проверить кнопку, ICMKOD_B_SPORTLENKUNG, версию прошивки      |
+| АКПП не меняет логику      | Убедиться, что закодирован ICM + EGS, выполнить адаптацию КПП |
+| Launch Control не работает | Проверить Applikation_LC, наличие 2TB в FA                    |
 
 ---
 
 > [!WARNING]
-> After changing transmission settings, it is recommended to run the
-> transmission adaptation via E-Sys service functions. VO coding (2TB)
-> resets the FDL values in EGS, ICM and KOMBI to factory defaults.
+> После изменений в настройках трансмиссии рекомендуется выполнить
+> адаптацию КПП через сервисные функции E-Sys. VO Coding (2TB)
+> сбрасывает FDL-значения в EGS, ICM, KOMBI до заводских.

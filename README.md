@@ -1,50 +1,44 @@
-**English** | [Русский](README.ru.md)
+# Руководство по кодированию BMW через ENET
 
-# BMW ENET Coding Guide
-
-A comprehensive guide to coding and servicing BMW F/G series via ENET.
+Комплексное руководство по кодированию и обслуживанию BMW F/G серий через ENET.
 
 > [!WARNING]
-> **DISCLAIMER**
+> **ОТКАЗ ОТ ОТВЕТСТВЕННОСТИ**
 >
-> You perform all codings at your own risk. The author is not responsible
-> for damaged ECUs, loss of warranty or traffic law violations. Always make
-> a backup (Read Coding) before writing. Some changes may be illegal in
-> your country. See [DISCLAIMER](DISCLAIMER.md).
+> Все кодировки вы выполняете на свой страх и риск. Автор не несёт
+> ответственности за повреждение электронных блоков, потерю гарантии
+> или нарушение ПДД. Всегда делайте резервную копию (Read Coding)
+> перед записью. Некоторые изменения могут быть незаконны в вашей стране.
+> См. [отказ от ответственности](DISCLAIMER.md).
 
 ---
 
-## Choose Your Tool
+## Выберите инструмент
 
-| Section                    | What it is for                                         |
-| :------------------------- | :----------------------------------------------------- |
-| **[E-Sys](e-sys/README.md)** | FDL/VO coding: lighting, iDrive, comfort, driving modes |
-| **[ISTA+](ista+/README.md)** | Diagnostics and service functions                    |
+| Раздел                          | Для чего                                                   |
+| :------------------------------ | :--------------------------------------------------------- |
+| **[E-Sys](e-sys/README.md)** | FDL/VO-кодирование: свет, iDrive, комфорт, режимы вождения |
+| **[ISTA+](ista+/README.md)** | Диагностика и сервисные функции                            |
 
-Shared for both: [ENET Connection](ENET-Connection.md)
-
----
-
-## Requirements
-
-1. **ENET cable** (OBD-II → RJ45)
-2. **E-Sys** / E-Sys Launcher Pro / BimmerCode — for coding
-3. **ISTA+/Rheingold** — for diagnostics and service functions
-4. Battery charger (≥ 12.5 V)
+Общее для обоих: [Подключение по ENET](ENET-Connection.md)
 
 ---
 
-## Safety Rules
+## Требования
 
-1. **Always back up** — Read Coding before any write
-2. **Stable power** — charger on the battery (≥ 12.5 V)
-3. **Do not disconnect ENET** during read/write
-4. **One change at a time** — test after each one
-5. **VO before FDL** — VO coding resets FDL to default
+1. **ENET-кабель** (OBD-II → RJ45)
+2. **E-Sys** / E-Sys Launcher Pro / BimmerCode — для кодирования
+3. **ISTA+/Rheingold** — для диагностики и сервисных функций
+4. Зарядное устройство АКБ (≥ 12.5 В)
 
 ---
 
-## Languages
+## Правила безопасности
 
-Every page exists in English (`Name.md`) and Russian (`Name.ru.md`);
-use the switch at the top of each page. See [CONTRIBUTING](CONTRIBUTING.md).
+1. **Всегда backup** — Read Coding перед любой записью
+2. **Стабильное питание** — ЗУ на АКБ (≥ 12.5 В)
+3. **Не отключать ENET** во время чтения/записи
+4. **Одно изменение за раз** — тестировать после каждого
+5. **VO перед FDL** — VO Coding сбрасывает FDL до default
+
+[Как внести изменения](CONTRIBUTING.md)

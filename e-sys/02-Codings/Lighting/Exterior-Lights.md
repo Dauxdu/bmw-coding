@@ -1,87 +1,85 @@
-**English** | [Русский](Exterior-Lights.ru.md)
-
-# Exterior Lights (Brake Lights and Auto Headlights)
+# Exterior Lights (Стоп-сигналы и автосвет)
 
 > [!IMPORTANT]
 > **FEM_BODY** — F-series → FEM_BODY.
 
 ---
 
-## Flashing Brake Lights Under Emergency Braking
+## Мигающие стоп-сигналы при экстренном торможении
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3060
-Parameters:
-- ESS_AKTIVIERBARER_AUSGANG → bremslicht_blinkend // Brake lights flash (default: flaechenvergroesserung)
-- ESS_AKTIVIERUNG_GESCHW → user                   // Activation speed threshold (HEX, default: 02)
+Блок: FEM_BODY → 3060
+Параметры:
+- ESS_AKTIVIERBARER_AUSGANG → bremslicht_blinkend // Стоп-сигналы мигают (default: flaechenvergroesserung)
+- ESS_AKTIVIERUNG_GESCHW → user                   // Порог скорости активации (HEX, default: 02)
 ```
 
-### ESS_AKTIVIERBARER_AUSGANG values
+### Таблица значений ESS_AKTIVIERBARER_AUSGANG
 
-| Behavior                          | Value                  |
-| :-------------------------------- | :--------------------- |
-| Inner section lights up (default) | flaechenvergroesserung |
-| Brake lights flash                | bremslicht_blinkend    |
+| Поведение                              | Значение               |
+| :------------------------------------- | :--------------------- |
+| Загорается внутренняя секция (default) | flaechenvergroesserung |
+| Стоп-сигналы мигают                    | bremslicht_blinkend    |
 
 > [!NOTE]
-> In some CAFD versions the parameters are called `ESS_ERSSCHEINUNGSBILD`
-> and `ESS_ON_VERZ` (deceleration threshold).
+> В некоторых версиях CAFD параметры называются `ESS_ERSSCHEINUNGSBILD`
+> и `ESS_ON_VERZ` (порог замедления).
 
 ---
 
-## Hazard Lights After Emergency Braking
+## Аварийка при экстренном торможении
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3060
-Parameters:
-- WB_GB_ENABLE → nicht_aktiv // Hazards do NOT turn on after emergency braking (default: aktiv)
+Блок: FEM_BODY → 3060
+Параметры:
+- WB_GB_ENABLE → nicht_aktiv // Аварийка НЕ включается после экстренного торможения (default: aktiv)
 ```
 
 > [!WARNING]
-> Automatic hazard lights warn drivers behind you. Disable them
-> deliberately.
+> Автоматическая аварийка предупреждает едущих сзади. Отключайте
+> осознанно.
 
 ---
 
-## Automatic Headlight Sensitivity
+## Чувствительность автоматического включения фар
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3130
-Parameters:
-- RLS_DEF_FLC_SCHWELLWERT_SATZ → unempfindlich // Light sensor threshold (default: normal)
+Блок: FEM_BODY → 3130
+Параметры:
+- RLS_DEF_FLC_SCHWELLWERT_SATZ → unempfindlich // Порог датчика света (default: normal)
 ```
 
-### Values
+### Таблица значений
 
-| Sensitivity        | Value            |
-| :----------------- | :--------------- |
-| Very sensitive     | sehr_empfindlich |
-| Sensitive          | empfindlich      |
-| Standard (default) | normal           |
-| Insensitive        | unempfindlich    |
-| DRL mode           | Tagfahrlicht     |
+| Чувствительность      | Значение         |
+| :-------------------- | :--------------- |
+| Очень чувствительный  | sehr_empfindlich |
+| Чувствительный        | empfindlich      |
+| Стандартный (default) | normal           |
+| Нечувствительный      | unempfindlich    |
+| Режим ДХО             | Tagfahrlicht     |
 
 > [!NOTE]
-> "Sensitive" — the headlights turn on earlier (in brighter conditions).
+> «Чувствительный» — фары включаются раньше (при большей освещённости).
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error              | How to check / Solution                                    |
-| :--------------------------- | :--------------------------------------------------------- |
-| Brake lights do not flash    | Check the parameter name (ESS\_\* depends on CAFD version) |
-| Headlights turn on too early | Select unempfindlich in RLS_DEF_FLC_SCHWELLWERT_SATZ       |
-| ECU error                    | Restore the FEM_BODY coding backup                         |
+| Проблема / Ошибка            | Как проверить настройку / Решение                        |
+| :--------------------------- | :------------------------------------------------------- |
+| Стоп-сигналы не мигают       | Проверить имя параметра (ESS\_\* зависит от версии CAFD) |
+| Фары включаются слишком рано | Выбрать unempfindlich в RLS_DEF_FLC_SCHWELLWERT_SATZ     |
+| Ошибка в блоке               | Восстановить резервную копию кодировки FEM_BODY          |
 
 ---
 
 > [!WARNING]
-> Changing the brake light logic may conflict with your country's traffic
-> laws. Check the legislation before changing it.
+> Изменение логики стоп-сигналов может противоречить ПДД вашей страны.
+> Проверьте законодательство перед изменением.

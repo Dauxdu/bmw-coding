@@ -1,41 +1,40 @@
-**English** | [Русский](Traffic-Sign.ru.md)
-
 # Traffic Sign Recognition
 
 > [!IMPORTANT]
-> **KAFAS2, KOMBI, HUD** — KAFAS2 = recognition camera;
-> KOMBI/HUD = sign display.
+> **KAFAS2, KOMBI, HUD** — KAFAS2 = камера распознавания;
+> KOMBI/HUD = отображение знаков.
 
 ---
 
-## Setting the Recognition Region
+## Настройка региона распознавания
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KAFAS2 → 3000
-Parameters:
-- COUNTRY_VARIATION → ECE                // Camera region (default: market-dependent, USA = 03)
-- TSM_COUNTRY_VARIATION → ECE            // Sign recognition region (default: market-dependent, USA = 02)
-- COD_CAM_ONLY → fusion_mode             // Camera + navigation data (default: fusion_mode = 01)
-- COUNTRY_CODING_DISPLAY → country_specific // Country-specific sign display (default: country_specific = 02)
+Блок: KAFAS2 → 3000
+Параметры:
+- COUNTRY_VARIATION → ECE                // Регион камеры (default: зависит от рынка, USA = 03)
+- TSM_COUNTRY_VARIATION → ECE            // Регион распознавания знаков (default: зависит от рынка, USA = 02)
+- COD_CAM_ONLY → fusion_mode             // Камера + данные навигации (default: fusion_mode = 01)
+- COUNTRY_CODING_DISPLAY → country_specific // Отображение знаков по стране (default: country_specific = 02)
 ```
 
 > [!NOTE]
-> `ECE` is the European road sign standard (also applies to Russia/CIS).
+> `ECE` — европейский стандарт дорожных знаков (применим для РФ/СНГ).
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error          | How to check / Solution                                                  |
-| :----------------------- | :----------------------------------------------------------------------- |
-| Signs are not recognized | Check COUNTRY_VARIATION, TSM_COUNTRY_VARIATION, that the camera is clean |
-| Wrong signs              | Make sure the correct region (e.g. ECE) is set in both parameters        |
-| Signs are not displayed  | Check the parameters in KOMBI/HUD                                        |
+| Проблема / Ошибка     | Как проверить настройку / Решение                                  |
+| :-------------------- | :----------------------------------------------------------------- |
+| Знаки не распознаются | Проверить COUNTRY_VARIATION, TSM_COUNTRY_VARIATION, чистоту камеры |
+| Неправильные знаки    | Убедиться, что выбран ECE для РФ/СНГ в обоих параметрах            |
+| Знаки не отображаются | Проверить параметры в KOMBI/HUD                                    |
 
 ---
 
 > [!WARNING]
-> Sign recognition only works with good visibility and a clean windshield
-> in the camera area. It may not recognize temporary or non-standard signs.
+> Распознавание знаков работает только при хорошей видимости и чистом
+> лобовом стекле в зоне камеры. Может не распознавать временные и
+> нестандартные знаки.

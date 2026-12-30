@@ -1,5 +1,3 @@
-**English** | [Русский](Ambient-Lighting.ru.md)
-
 # Ambient Lighting
 
 > [!IMPORTANT]
@@ -7,92 +5,92 @@
 
 ---
 
-## Ambient Lighting Brightness
+## Яркость амбиентной подсветки
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3070
-Parameters:
-- Ambiente_Helligkeit → user          // Lighting brightness (HEX, default: 64 = 100%)
-- Ambiente_Nachfuehrung → nicht_aktiv // Decouple from KOMBI brightness (default: aktiv)
+Блок: FEM_BODY → 3070
+Параметры:
+- Ambiente_Helligkeit → user          // Яркость подсветки (HEX, default: 64 = 100%)
+- Ambiente_Nachfuehrung → nicht_aktiv // Отвязка от яркости KOMBI (default: aktiv)
 ```
 
 ---
 
-## Welcome Light Brightness
+## Яркость Welcome Light
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3070
-Parameters:
-- WL_HELLIGKEIT → user // Welcome Light brightness (HEX, default: 64)
+Блок: FEM_BODY → 3070
+Параметры:
+- WL_HELLIGKEIT → user // Яркость Welcome Light (HEX, default: 64)
 ```
 
 ---
 
-## Interior Light Duration on Lock/Unlock
+## Время подсветки при блокировке/разблокировке
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3070
-Parameters:
-- IB_Einschalt_begr_lok → user   // Light duration on lock (HEX seconds, default: 8)
-- IB_Einschalt_begr_ulok → user  // Light duration on unlock (HEX seconds, default: 8)
+Блок: FEM_BODY → 3070
+Параметры:
+- IB_Einschalt_begr_lok → user   // Время подсветки при блокировке (HEX сек, default: 8)
+- IB_Einschalt_begr_ulok → user  // Время подсветки при разблокировке (HEX сек, default: 8)
 ```
 
 ---
 
-## Door Handle Lights in Reverse Gear
+## Подсветка ручек при задней передаче
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3070
-Parameters:
-- OVT_BEI_RUECKFAHRLICHT → aktiv // Door handle LEDs in reverse gear (default: nicht_aktiv)
+Блок: FEM_BODY → 3070
+Параметры:
+- OVT_BEI_RUECKFAHRLICHT → aktiv // LED ручек дверей при задней передаче (default: nicht_aktiv)
 ```
 
 > [!NOTE]
-> On cars with a Top-View Camera this function is already active by default.
+> На автомобилях с Top-View Camera эта функция уже активна по умолчанию.
 
 ---
 
-## Ambient Lighting Colors (G-series)
+## Цвета амбиентной подсветки (G-series)
 
-### Parameter settings for G-series
+### Настройка параметров для G-серии
 
 ```text
-ECU: BDC_BODY → 360A
-Parameters:
-- LIC_LCI_COLOR_LIBRARY_DATA → custom RGB // Custom interior lighting colors
+Блок: BDC_BODY → 360A
+Параметры:
+- LIC_LCI_COLOR_LIBRARY_DATA → custom RGB // Пользовательские цвета подсветки салона
 ```
 
-### RGB values
+### Таблица значений RGB
 
-| Color  | RGB (HEX)  |
-| :----- | :--------- |
-| White  | 90, E0, 90 |
-| Bronze | D7, 6E, 14 |
-| Orange | 93, 1A, 01 |
-| Blue   | 00, 20, FE |
-| Green  | 10, FE, 32 |
-| Violet | 78, 3C, FE |
+| Цвет       | RGB (HEX)  |
+| :--------- | :--------- |
+| Белый      | 90, E0, 90 |
+| Бронза     | D7, 6E, 14 |
+| Оранжевый  | 93, 1A, 01 |
+| Синий      | 00, 20, FE |
+| Зелёный    | 10, FE, 32 |
+| Фиолетовый | 78, 3C, FE |
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error            | How to check / Solution                                    |
-| :------------------------- | :--------------------------------------------------------- |
-| Brightness does not change | Check Ambiente_Helligkeit and that ambient lighting exists |
-| Lighting follows KOMBI     | Set Ambiente_Nachfuehrung → nicht_aktiv                    |
-| Colors are not applied (G) | Check LIC_LCI_COLOR_LIBRARY_DATA and the BDC_BODY version  |
+| Проблема / Ошибка           | Как проверить настройку / Решение                     |
+| :-------------------------- | :---------------------------------------------------- |
+| Подсветка не меняет яркость | Проверить Ambiente_Helligkeit, наличие опции амбиента |
+| Подсветка привязана к KOMBI | Установить Ambiente_Nachfuehrung → nicht_aktiv        |
+| Цвета не применяются (G)    | Проверить LIC_LCI_COLOR_LIBRARY_DATA, версию BDC_BODY |
 
 ---
 
 > [!WARNING]
-> Changing the lighting colors on G-series requires a compatible BDC_BODY
-> firmware version. Make a backup before changing them.
+> Изменение цветов подсветки в G-series требует совместимой версии
+> прошивки BDC_BODY. Сохраните резервную копию перед изменением.

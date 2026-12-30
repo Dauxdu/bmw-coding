@@ -1,5 +1,3 @@
-**English** | [Русский](Instrument-Cluster.ru.md)
-
 # Instrument Cluster (KOMBI)
 
 > [!IMPORTANT]
@@ -7,109 +5,109 @@
 
 ---
 
-## Digital Speedometer
+## Цифровой спидометр
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KOMBI → 3000
-Parameters:
-- BC_DIGITAL_V → aktiv // Current speed as digits in the BC list on the KOMBI display
+Блок: KOMBI → 3000
+Параметры:
+- BC_DIGITAL_V → aktiv // Текущая скорость цифрами в списке BC на экране KOMBI
 ```
 
-### Parameter settings for G-series
+### Настройка параметров для G-серии
 
 ```text
-ECU: DKOMBI4 → 3000
-Parameters:
-- DIGIT_GESCHW_ENABLE → anzeige_kmh // Digital speed in the instrument cluster
-- DIGIT_GESCHW_UPDATERATE → 2       // Speed refresh rate
-```
-
----
-
-## M Performance Logo on Startup
-
-### Parameter settings for F-series
-
-```text
-ECU: KOMBI → 3000
-Parameters:
-- BMW_LOGO → mpm // M Performance logo (default: ag = Alpina)
-```
-
-### BMW_LOGO values
-
-| Logo             | Value |
-| :--------------- | :---- |
-| Alpina (default) | ag    |
-| M Performance    | mpm   |
-| Standard BMW     | bmw   |
-
-### Parameter settings for G-series
-
-```text
-ECU: DKOMBI4 → 3000
-Parameters:
-- GLOBAL_LAYOUT_VARIANTE → M / ALPINA / M_Performance // Instrument cluster layout
-- LOGO_SCHRIFTZUG → msp_logo                          // M logo in Sport mode
-- MPA_MSP_VIEW_ENABLE → grau_weiss                    // Grey color in Sport mode
+Блок: DKOMBI4 → 3000
+Параметры:
+- DIGIT_GESCHW_ENABLE → anzeige_kmh // Цифровая скорость на приборной панели
+- DIGIT_GESCHW_UPDATERATE → 2       // Частота обновления скорости
 ```
 
 ---
 
-## Disabling Speedometer Correction
+## Логотип M Performance при запуске
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KOMBI → 3000
-Parameters:
-- BC_V_KORREKTUR → nicht_aktiv // Show the real speed without correction (default: aktiv)
+Блок: KOMBI → 3000
+Параметры:
+- BMW_LOGO → mpm // Логотип M Performance (default: ag = Alpina)
+```
+
+### Таблица значений BMW_LOGO
+
+| Логотип          | Значение |
+| :--------------- | :------- |
+| Alpina (default) | ag       |
+| M Performance    | mpm      |
+| BMW стандартный  | bmw      |
+
+### Настройка параметров для G-серии
+
+```text
+Блок: DKOMBI4 → 3000
+Параметры:
+- GLOBAL_LAYOUT_VARIANTE → M / ALPINA / M_Performance // Layout приборной панели
+- LOGO_SCHRIFTZUG → msp_logo                          // Логотип M в Sport-режиме
+- MPA_MSP_VIEW_ENABLE → grau_weiss                    // Серый цвет в Sport-режиме
+```
+
+---
+
+## Отключение коррекции спидометра
+
+### Настройка параметров для F-серии
+
+```text
+Блок: KOMBI → 3000
+Параметры:
+- BC_V_KORREKTUR → nicht_aktiv // Отображение реальной скорости без коррекции (default: aktiv)
 ```
 
 > [!NOTE]
-> With the correction disabled, the speedometer will read ~2 km/h below
-> the set cruise control speed.
+> При отключении коррекции скорость на спидометре будет ~2 км/ч ниже
+> установленной скорости круиз-контроля.
 
 ---
 
-## Trip Computer Auto-Reset
+## Авто-сброс бортового компьютера
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KOMBI → 3000
-Parameters:
-- BC_AUTORESET_ZEIT → werte=04 // Trip computer auto-reset (HEX hours, default: 04 = 4 hours, FF = never)
+Блок: KOMBI → 3000
+Параметры:
+- BC_AUTORESET_ZEIT → werte=04 // Авто-сброс БК (HEX часов, default: 04 = 4 часа, FF = никогда)
 ```
 
 ---
 
-## White KOMBI Backlight at Night
+## Белая подсветка KOMBI ночью
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KOMBI → 3007
-Parameters:
-- DIM_NACHT_EIN → werte=FF // White backlight at night (default: 32 = orange)
+Блок: KOMBI → 3007
+Параметры:
+- DIM_NACHT_EIN → werte=FF // Белая подсветка ночью (default: 32 = оранжевая)
 ```
 
 ---
 
-## Sport+ Icon on KOMBI
+## Иконка Sport+ на KOMBI
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KOMBI → 3000
-Parameters:
-- FDS_MENUE_TEXT_1 → menue_3   // Sport+ icon (default: menue_4)
+Блок: KOMBI → 3000
+Параметры:
+- FDS_MENUE_TEXT_1 → menue_3   // Иконка Sport+ (default: menue_4)
 - FDS_MENUE_TEXT_2 → menue_3
 - FDS_MENUE_TEXT_3 → menue_3
 - FDS_MENUE_TEXT_4 → menue_3
-- FDS_MENUE_SIGNAL_1 → menue_3 // Sport+ signal (default: menue_4)
+- FDS_MENUE_SIGNAL_1 → menue_3 // Сигнал Sport+ (default: menue_4)
 - FDS_MENUE_SIGNAL_2 → menue_3
 - FDS_MENUE_SIGNAL_3 → menue_3
 - FDS_MENUE_SIGNAL_4 → menue_3
@@ -117,62 +115,63 @@ Parameters:
 
 ---
 
-## LIM Function (Speed Limiter)
+## Функция LIM (ограничитель скорости)
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KOMBI → 3003
-Parameters:
-- SLD_ENABLE → aktiv // LIM function — Part 1
+Блок: KOMBI → 3003
+Параметры:
+- SLD_ENABLE → aktiv // LIM функция — Part 1
 
-ECU: ICM → 3000
-Parameters:
-- SLD_Funktion → aktiv                    // LIM function — Part 2
-- C_Umschaltung_ACC_DCC → zugelassen      // LIM function — Part 3 (default: unterdruecken)
-- LDM_SET_Taste → nur_SET__O              // LIM function — Part 4 (default: SET_und_aktivieren__IO)
+Блок: ICM → 3000
+Параметры:
+- SLD_Funktion → aktiv                    // LIM функция — Part 2
+- C_Umschaltung_ACC_DCC → zugelassen      // LIM функция — Part 3 (default: unterdruecken)
+- LDM_SET_Taste → nur_SET__O              // LIM функция — Part 4 (default: SET_und_aktivieren__IO)
 ```
 
 > [!NOTE]
-> The cruise control "Set" button starts working as the "LIM" button
-> (speed limiter). All 4 parameters are required.
+> Кнопка «Set» круиз-контроля начинает работать как кнопка «LIM»
+> (ограничитель скорости). Все 4 параметра обязательны.
 
 ---
 
-## Disabling the MSA Notification on KOMBI
+## Отключение уведомления MSA на KOMBI
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KOMBI → 3000
-Parameters:
-- MSA_VERFUEGBARANZEIGE_ENABLE → nicht_aktiv // Remove "Auto Start-Stop Off" (default: aktiv)
+Блок: KOMBI → 3000
+Параметры:
+- MSA_VERFUEGBARANZEIGE_ENABLE → nicht_aktiv // Убрать «Auto Start-Stop Off» (default: aktiv)
 ```
 
 ---
 
-## Disabling the Reverse Gear Chime
+## Отключение гонга задней передачи
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KOMBI → 3000
-Parameters:
-- R_GANG_AKUSTIK_ENABLE → nicht_aktiv // Remove the chime when R is engaged (default: aktiv)
+Блок: KOMBI → 3000
+Параметры:
+- R_GANG_AKUSTIK_ENABLE → nicht_aktiv // Убрать звуковой сигнал при включении R (default: aktiv)
 ```
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error               | How to check / Solution                                             |
-| :---------------------------- | :------------------------------------------------------------------ |
-| Digital speedometer not shown | Check BC_DIGITAL_V and the KOMBI firmware version                   |
-| Logo does not change          | Make sure the mpm/ag value is supported by your KOMBI version       |
-| LIM does not work             | Check all 4 parameters (KOMBI + ICM) and that cruise control exists |
+| Проблема / Ошибка                  | Как проверить настройку / Решение                               |
+| :--------------------------------- | :-------------------------------------------------------------- |
+| Цифровой спидометр не отображается | Проверить BC_DIGITAL_V, версию прошивки KOMBI                   |
+| Логотип не меняется                | Убедиться, что значение mpm/ag поддерживается версией KOMBI     |
+| LIM не работает                    | Проверить все 4 параметра (KOMBI + ICM), наличие круиз-контроля |
 
 ---
 
 > [!WARNING]
-> Do not cut the power while coding KOMBI. Use a stable voltage (connect a
-> charger). Back up the original coding before writing.
+> При кодировании KOMBI не отключайте питание. Используйте стабильное
+> напряжение (подключите ЗУ). Сохраните резервную копию оригинальной
+> кодировки перед записью.

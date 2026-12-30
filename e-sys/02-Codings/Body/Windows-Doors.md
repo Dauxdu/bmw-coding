@@ -1,5 +1,3 @@
-**English** | [Русский](Windows-Doors.ru.md)
-
 # Windows & Doors
 
 > [!IMPORTANT]
@@ -8,147 +6,147 @@
 
 ---
 
-## Windows Work with the Door Open
+## Работа стёкол при открытой двери
 
-### Parameter settings for F-series (F20, F30, F34)
+### Настройка параметров для F-серии (F20, F30, F34)
 
 ```text
-ECU: FEM_BODY → 3050
-Parameters:
-- FH_TUERAUF_STOP_MAUT → nicht_aktiv // Front windows work with the door open
+Блок: FEM_BODY → 3050
+Параметры:
+- FH_TUERAUF_STOP_MAUT → nicht_aktiv // Передние стёкла работают при открытой двери
 
-ECU: REM → 3050
-Parameters:
-- FH_TUERAUF_STOP_MAUT → nicht_aktiv // Rear windows work with the door open
+Блок: REM → 3050
+Параметры:
+- FH_TUERAUF_STOP_MAUT → nicht_aktiv // Задние стёкла работают при открытой двери
 ```
 
-### Parameter settings for F-series (F01, F10, F25)
+### Настройка параметров для F-серии (F01, F10, F25)
 
 ```text
-ECU: FRM → 3050
-Parameters:
-- FH_TUER_AUF_STOP_MAUT → nicht_aktiv // Windows work with the door open
+Блок: FRM → 3050
+Параметры:
+- FH_TUER_AUF_STOP_MAUT → nicht_aktiv // Стёкла работают при открытой двери
 ```
 
-### Parameter settings for G-series
+### Настройка параметров для G-серии
 
 ```text
-ECU: BDC_BODY → 44ED
-Parameters:
-- FH_TUERAUF_STOP_MAUT → nicht_aktiv // Windows work with the door open
-```
-
-> [!NOTE]
-> The power windows keep working with the driver's or passenger's door
-> open. Handy for airing out the car and for washing.
-
----
-
-## Comfort Opening/Closing of the Windows from the Key
-
-### Parameter settings for F-series (F20, F30, F34)
-
-```text
-ECU: FEM_BODY → 3053
-Parameters:
-- KOMFORTOEFFNUNG_FB → aktiv       // Open windows by long-pressing "Unlock" on the key
-- KOMFORTSCHLIESSUNG_FB → aktiv    // Close windows by long-pressing "Lock" on the key
-- KOMFORT_OEFFNEN → werte=0A       // Comfort opening delay (HEX, 0A = 1 s)
-- KOMFORT_SCHLIESSEN → werte=00    // Comfort closing delay (00 = no delay)
-- KOMFORT_OEFF_HINTEN → werte=05   // Delay between front and rear windows
-- KOMFORT_SCHL_VORNE → werte=05    // Delay between front windows when closing
-- KOMFORT_OEFF_SHD → werte=23      // Delay between windows and sunroof (if fitted)
-- KOMFORT_SCHL_SHD → werte=23      // Delay between windows and sunroof when closing
-```
-
-### Delay values
-
-| Delay          | HEX | Seconds |
-| :------------- | :-- | :------ |
-| No delay       | 00  | 0       |
-| Short          | 05  | ~0.5    |
-| Medium         | 0A  | ~1      |
-| Long (default) | 0F  | ~1.5    |
-
----
-
-## Unlocking the Doors When the Ignition Is Switched Off
-
-### Parameter settings for F-series
-
-```text
-ECU: FEM_BODY → 3040
-Parameters:
-- CLM_UNLOCK_KL15OFF_AFTER_PIA_AUTO_LOCK → aktiv // Doors unlock when the ignition is switched off
+Блок: BDC_BODY → 44ED
+Параметры:
+- FH_TUERAUF_STOP_MAUT → nicht_aktiv // Стёкла работают при открытой двери
 ```
 
 > [!NOTE]
-> If automatic door locking is enabled, all doors unlock automatically
-> when the ignition is switched off.
+> Стеклоподъёмники продолжают работать при открытой двери водителя
+> или пассажира. Удобно для проветривания и мойки.
 
 ---
 
-## Automatic Door Locking
+## Комфортное открытие/закрытие стёкол с ключа
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии (F20, F30, F34)
 
 ```text
-ECU: FEM_BODY → 3040
-Parameters:
-- CLM_TIME_PIA_LOCK_AT_TIMEOUT → werte=0C // Auto-lock after 120 s (HEX, unit = 10 s)
+Блок: FEM_BODY → 3053
+Параметры:
+- KOMFORTOEFFNUNG_FB → aktiv       // Открытие стёкол долгим нажатием «Открыть» на ключе
+- KOMFORTSCHLIESSUNG_FB → aktiv    // Закрытие стёкол долгим нажатием «Закрыть» на ключе
+- KOMFORT_OEFFNEN → werte=0A       // Задержка комфортного открытия (HEX, 0A = 1 сек)
+- KOMFORT_SCHLIESSEN → werte=00    // Задержка комфортного закрытия (00 = без задержки)
+- KOMFORT_OEFF_HINTEN → werte=05   // Задержка между передними и задними стёклами
+- KOMFORT_SCHL_VORNE → werte=05    // Задержка между передними стёклами при закрытии
+- KOMFORT_OEFF_SHD → werte=23      // Задержка между стёклами и люком (при наличии)
+- KOMFORT_SCHL_SHD → werte=23      // Задержка между стёклами и люком при закрытии
+```
+
+### Таблица значений задержек
+
+| Задержка          | HEX | Секунды |
+| :---------------- | :-- | :------ |
+| Без задержки      | 00  | 0       |
+| Короткая          | 05  | ~0.5    |
+| Средняя           | 0A  | ~1      |
+| Длинная (default) | 0F  | ~1.5    |
+
+---
+
+## Разблокировка дверей при выключении зажигания
+
+### Настройка параметров для F-серии
+
+```text
+Блок: FEM_BODY → 3040
+Параметры:
+- CLM_UNLOCK_KL15OFF_AFTER_PIA_AUTO_LOCK → aktiv // Двери разблокируются при выкл. зажигании
+```
+
+> [!NOTE]
+> Если включена автоблокировка дверей, при выключении зажигания все
+> двери автоматически разблокируются.
+
+---
+
+## Автоблокировка дверей
+
+### Настройка параметров для F-серии
+
+```text
+Блок: FEM_BODY → 3040
+Параметры:
+- CLM_TIME_PIA_LOCK_AT_TIMEOUT → werte=0C // Автоблокировка через 120 сек (HEX, ед. = 10 сек)
 ```
 
 ---
 
-## Radio Off When a Door Is Opened
+## Выключение радио при открытии двери
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3020
-Parameters:
-- TCM_LOGIC_R_OFF_DOOR → aktiv // Radio and navigation turn off when the driver's door is opened
+Блок: FEM_BODY → 3020
+Параметры:
+- TCM_LOGIC_R_OFF_DOOR → aktiv // Радио и навигация выключаются при открытии двери водителя
 ```
 
 ---
 
-## Number of Turn Signal Flashes on Lock/Unlock
+## Количество миганий поворотников при блокировке/разблокировке
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3060
-Parameters:
-- QUITTBLK_SICHERN_ANZAHL → werte=X-1      // Flashes on lock (default: 01 = 2 flashes)
-- QUITTBLK_ENTSCHAERFEN_ANZAHL → werte=X-1 // Flashes on unlock (default: 02 = 3 flashes)
+Блок: FEM_BODY → 3060
+Параметры:
+- QUITTBLK_SICHERN_ANZAHL → werte=X-1      // Мигания при блокировке (default: 01 = 2 мигания)
+- QUITTBLK_ENTSCHAERFEN_ANZAHL → werte=X-1 // Мигания при разблокировке (default: 02 = 3 мигания)
 ```
 
 ---
 
-## Trunk Opening Delay via Comfort Access
+## Задержка открытия багажника через Comfort Access
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3040
-Parameters:
-- CLM_TIMEOUT_HK_SMO → wert_01      // Minimal trunk opening delay (HEX × 0.1 s)
-- CLM_SMO_INDICATOR → nicht_aktiv   // Disable tail light flashing when the trunk opens
+Блок: FEM_BODY → 3040
+Параметры:
+- CLM_TIMEOUT_HK_SMO → wert_01      // Минимальная задержка открытия багажника (HEX × 0.1 сек)
+- CLM_SMO_INDICATOR → nicht_aktiv   // Отключить мигание задних фонарей при открытии багажника
 ```
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error               | How to check / Solution                                    |
-| :---------------------------- | :--------------------------------------------------------- |
-| Window does not go up         | Initialize the window: raise → hold 3 s → lower → hold 3 s |
-| Doors do not lock             | Check CLM_TIME_PIA_LOCK_AT_TIMEOUT and the fuses           |
-| Comfort closing does not work | Check KOMFORTSCHLIESSUNG_FB, cycle the ignition            |
+| Проблема / Ошибка            | Как проверить настройку / Решение                                                      |
+| :--------------------------- | :------------------------------------------------------------------------------------- |
+| Стекло не поднимается        | Инициализировать стеклоподъёмник: поднять → удержать 3 сек → опустить → удержать 3 сек |
+| Двери не блокируются         | Проверить CLM_TIME_PIA_LOCK_AT_TIMEOUT, предохранители                                 |
+| Комфорт-закрытие не работает | Проверить KOMFORTSCHLIESSUNG_FB, выполнить цикл зажигания                              |
 
 ---
 
 > [!WARNING]
-> After disconnecting the battery or replacing the FEM_BODY/REM module,
-> the power windows must be initialized (a full up/down cycle, holding the
-> button for 3 seconds in each position).
+> После отключения АКБ или замены блока FEM_BODY/REM необходимо
+> выполнить инициализацию стеклоподъёмников (полный цикл вверх/вниз
+> с удержанием кнопки 3 секунды в каждом положении).

@@ -1,16 +1,14 @@
-**English** | [Русский](Vehicle-Series-Codes.ru.md)
-
 # Vehicle Series Codes
 
 > [!IMPORTANT]
-> Mapping of series codes to models, used to choose the Target Series in
-> E-Sys when connecting.
+> Таблица соответствия кодов серий и моделей для выбора Target Series
+> в E-Sys при подключении.
 
 ---
 
-## Full Table
+## Полная таблица
 
-| Series   | Models                                                                                   |
+| Серия    | Модели                                                                                   |
 | :------- | :--------------------------------------------------------------------------------------- |
 | **F001** | F001, F002, F003, F004, F007, RR04, RR05, RR06                                           |
 | **F010** | F005, F006, F010, F011, F012, F013, F018                                                 |
@@ -29,15 +27,15 @@
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error       | How to check / Solution                                       |
-| :-------------------- | :------------------------------------------------------------ |
-| Wrong series in E-Sys | Match the VIN against the table, pick the right Target Series |
-| ECUs are not visible  | Check the series, the E-Sys version, the ENET connection      |
+| Проблема / Ошибка      | Как проверить настройку / Решение                        |
+| :--------------------- | :------------------------------------------------------- |
+| Неверная серия в E-Sys | Сверить VIN с таблицей, выбрать правильную Target Series |
+| Блоки не видны         | Проверить серию, версию E-Sys, подключение ENET          |
 
 ---
 
 > [!WARNING]
-> Choosing the wrong series can lead to incorrect reading/writing of ECUs.
-> Always check the VIN before connecting.
+> Выбор неверной серии может привести к некорректному чтению/записи
+> блоков. Всегда сверяйте VIN перед подключением.

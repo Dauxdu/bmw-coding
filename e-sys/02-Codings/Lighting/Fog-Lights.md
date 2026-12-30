@@ -1,106 +1,104 @@
-**English** | [Русский](Fog-Lights.ru.md)
-
-# Fog Lights
+# Fog Lights (ПТФ)
 
 > [!IMPORTANT]
 > **FEM_BODY, FRM, BDC_BODY** — F-series → FEM_BODY; G-series → BDC_BODY.
-> Requires front fog lights.
+> Требуется наличие передних противотуманных фар.
 
 ---
 
-## Fog Lights Stay On with High Beams
+## ПТФ остаются включёнными при дальнем свете
 
-### Parameter settings for F-series
-
-```text
-ECU: FEM_BODY → 3050
-Parameters:
-- NSW_AUS_BEI_FL → nicht_aktiv // Fog lights do NOT turn off with high beams (default: aktiv)
-```
-
-### Parameter settings for G-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: BDC_BODY → 7083
-Parameters:
-- NSW_AUS_BEI_FL → nicht_aktiv // Fog lights do NOT turn off with high beams
+Блок: FEM_BODY → 3050
+Параметры:
+- NSW_AUS_BEI_FL → nicht_aktiv // ПТФ НЕ гаснут при включении дальнего (default: aktiv)
 ```
 
-### Values
+### Настройка параметров для G-серии
 
-| Behavior                                 | Value       |
-| :--------------------------------------- | :---------- |
-| Fog lights off with high beams (default) | aktiv       |
-| Fog lights stay on with high beams       | nicht_aktiv |
+```text
+Блок: BDC_BODY → 7083
+Параметры:
+- NSW_AUS_BEI_FL → nicht_aktiv // ПТФ НЕ гаснут при дальнем
+```
+
+### Таблица значений
+
+| Поведение                        | Значение    |
+| :------------------------------- | :---------- |
+| ПТФ гаснут при дальнем (default) | aktiv       |
+| ПТФ остаются при дальнем         | nicht_aktiv |
 
 > [!NOTE]
-> By default (aktiv), the fog lights turn off when the high beams are
-> switched on. The value `nicht_aktiv` keeps the fog lights on, creating a
-> strobe effect when switching.
+> По умолчанию (aktiv) ПТФ гаснут при включении дальнего света.
+> Значение `nicht_aktiv` позволяет ПТФ оставаться включёнными,
+> создавая эффект стробоскопа при переключении.
 
 ---
 
-## Fog Lights with Position Lights
+## ПТФ при габаритных огнях
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3060
-Parameters:
-- NSW_EIN_AUF_LDS_STL → aktiv // Fog lights turn on in the "position lights" switch position (default: nicht_aktiv)
+Блок: FEM_BODY → 3060
+Параметры:
+- NSW_EIN_AUF_LDS_STL → aktiv // ПТФ включаются при положении «габариты» (default: nicht_aktiv)
 ```
 
 ---
 
-## Fog Lights in the Welcome Light
+## ПТФ в Welcome Light
 
-### Parameter settings for F-series
-
-```text
-ECU: FEM_BODY → 3063
-Parameters:
-- MAPPING_NEBELSCHW_L_PART_OF_WL → Soft_On // Left fog light in the Welcome Light
-- MAPPING_NEBELSCHW_R_PART_OF_WL → Soft_On // Right fog light in the Welcome Light
-```
-
-> [!NOTE]
-> When the car is unlocked, the fog lights fade in together with the
-> other Welcome Light elements.
-
----
-
-## Rear Fog Lights
-
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3060
-Parameters:
-- NSL_Verbaut → Verbaut // Rear fog light button — Part 1 (default: nicht_verbaut)
-
-ECU: REM → 3063
-Parameters:
-- Mapping_Nebelschlussl_L_output → nsl_l               // Rear left — Part 2 (default: off)
-- Mapping_Nebelschlussl_L_Function → nebelschlusslicht // Rear left — Part 3
-- Mapping_Nebelschlussl_R_output → nsl_r               // Rear right — Part 4 (default: off)
-- Mapping_Nebelschlussl_R_Function → nebelschlusslicht // Rear right — Part 5
+Блок: FEM_BODY → 3063
+Параметры:
+- MAPPING_NEBELSCHW_L_PART_OF_WL → Soft_On // Левая ПТФ в Welcome Light
+- MAPPING_NEBELSCHW_R_PART_OF_WL → Soft_On // Правая ПТФ в Welcome Light
 ```
 
 > [!NOTE]
-> Requires a working rear fog light button on the light switch module.
+> При разблокировке автомобиля ПТФ плавно включаются вместе с
+> остальными элементами Welcome Light.
 
 ---
 
-## Notes and Troubleshooting
+## Задние противотуманные фонари
 
-| Problem / Error                                | How to check / Solution                           |
-| :--------------------------------------------- | :------------------------------------------------ |
-| Fog lights do (not) turn off with high beams   | Check NSW_AUS_BEI_FL and the light sensor status  |
-| Fog lights do not turn on with position lights | Check NSW_EIN_AUF_LDS_STL and the switch position |
-| ECU error                                      | Reset the lighting adaptations                    |
+### Настройка параметров для F-серии
+
+```text
+Блок: FEM_BODY → 3060
+Параметры:
+- NSL_Verbaut → Verbaut // Кнопка задних ПТФ — Part 1 (default: nicht_verbaut)
+
+Блок: REM → 3063
+Параметры:
+- Mapping_Nebelschlussl_L_output → nsl_l               // Задний левый — Part 2 (default: off)
+- Mapping_Nebelschlussl_L_Function → nebelschlusslicht // Задний левый — Part 3
+- Mapping_Nebelschlussl_R_output → nsl_r               // Задний правый — Part 4 (default: off)
+- Mapping_Nebelschlussl_R_Function → nebelschlusslicht // Задний правый — Part 5
+```
+
+> [!NOTE]
+> Требуется рабочая кнопка задних ПТФ на блоке переключателя света.
+
+---
+
+## Замечания и важные моменты (Troubleshooting)
+
+| Проблема / Ошибка                  | Как проверить настройку / Решение                      |
+| :--------------------------------- | :----------------------------------------------------- |
+| ПТФ не гаснут / гаснут при дальнем | Проверить NSW_AUS_BEI_FL, статус датчика света         |
+| ПТФ не включаются при габаритах    | Проверить NSW_EIN_AUF_LDS_STL, положение переключателя |
+| Ошибка в блоке                     | Выполнить сброс адаптаций освещения                    |
 
 ---
 
 > [!WARNING]
-> In some regions, using fog lights together with high beams is prohibited
-> by traffic law. Check your local legislation.
+> В некоторых регионах эксплуатация ПТФ совместно с дальним светом
+> запрещена ПДД. Проверьте местное законодательство.

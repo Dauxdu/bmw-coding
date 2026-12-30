@@ -1,49 +1,47 @@
-**English** | [Русский](CarPlay.ru.md)
-
 # CarPlay
 
 > [!IMPORTANT]
-> **HU_NBT, HU_NBT_EVO, HU_MGU** — depending on the head unit generation.
-> Hardware support is required (a WiFi module for wireless).
+> **HU_NBT, HU_NBT_EVO, HU_MGU** — в зависимости от поколения ГУ.
+> Требуется поддержка на уровне железа (WiFi-модуль для беспроводного).
 
 ---
 
-## Basic CarPlay Activation
+## Базовая активация CarPlay
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_NBT → 3000
-Parameters:
-- CARPLAY → aktiv // Activate Apple CarPlay
+Блок: HU_NBT → 3000
+Параметры:
+- CARPLAY → aktiv // Активация Apple CarPlay
 ```
 
-### Parameter settings for G-series
+### Настройка параметров для G-серии
 
 ```text
-ECU: HU_MGU → 3000
-Parameters:
-- CARPLAY → aktiv      // Activate Apple CarPlay
-- WIFI_HOTSPOT → aktiv // Wireless CarPlay (requires a WiFi module)
+Блок: HU_MGU → 3000
+Параметры:
+- CARPLAY → aktiv      // Активация Apple CarPlay
+- WIFI_HOTSPOT → aktiv // Беспроводной CarPlay (требует WiFi-модуль)
 ```
 
 > [!NOTE]
-> Wired CarPlay: only requires activating the parameter.
-> Wireless: requires a WiFi module and activating WIFI_HOTSPOT.
-> iPhone with iOS 13+.
+> Проводной CarPlay: требует только активации параметра.
+> Беспроводной: требует наличия WiFi-модуля и активации WIFI_HOTSPOT.
+> iPhone с iOS 13+.
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error          | How to check / Solution                                   |
-| :----------------------- | :-------------------------------------------------------- |
-| CarPlay does not connect | Check the cable, the CARPLAY parameter, the iOS version   |
-| Wireless does not work   | Make sure a WiFi module is present, activate WIFI_HOTSPOT |
-| No sound / dropouts      | Restart the head unit and the phone, check the cable      |
+| Проблема / Ошибка        | Как проверить настройку / Решение                          |
+| :----------------------- | :--------------------------------------------------------- |
+| CarPlay не подключается  | Проверить кабель, параметр CARPLAY, версию iOS             |
+| Беспроводной не работает | Убедиться в наличии WiFi-модуля, активировать WIFI_HOTSPOT |
+| Нет звука / прерывания   | Перезагрузить ГУ и телефон, проверить кабель               |
 
 ---
 
 > [!WARNING]
-> After a head unit firmware update, the activation parameters may be
-> reset. Keep a backup of your codings.
+> После обновления прошивки головного устройства параметры активации
+> могут сброситься. Сохраняйте резервную копию кодировок.

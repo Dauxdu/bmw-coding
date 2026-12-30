@@ -1,14 +1,12 @@
-**English** | [Русский](E-Sys-Settings.ru.md)
-
 # E-Sys Settings
 
 > [!IMPORTANT]
-> **E-Sys / E-Sys Launcher Pro** — the main software for FDL/VO coding of
-> BMW F/G series.
+> **E-Sys / E-Sys Launcher Pro** — основное ПО для FDL/VO-кодирования
+> BMW F/G серий.
 
 ---
 
-## Required Settings
+## Обязательные настройки
 
 ```text
 Settings → Options → Update VCM... → OFF
@@ -16,12 +14,12 @@ Settings → Options → Update MSM... → OFF
 ```
 
 > [!NOTE]
-> Disabling VCM/MSM updates prevents accidentally overwriting the vehicle
-> configuration when connecting.
+> Отключение обновлений VCM/MSM предотвращает случайную перезапись
+> конфигурации автомобиля при подключении.
 
 ---
 
-## Data Paths
+## Пути к данным
 
 ```text
 Options → Paths:
@@ -31,53 +29,53 @@ Options → Paths:
 
 ---
 
-## Interface Language
+## Язык интерфейса
 
 ```text
 Options → Language → English
 ```
 
 > [!NOTE]
-> The English interface is recommended for consistency with the
-> documentation and the parameter names in E-Sys.
+> Английский интерфейс рекомендуется для единообразия с документацией
+> и названиями параметров в E-Sys.
 
 ---
 
-## Backup Before Coding
+## Резервное копирование перед кодированием
 
 ```text
-1. Read the vehicle FA (Read FA)
-2. Save the original parameters (Read Coding → Save)
-3. Export the current SVT configuration
+1. Считать FA автомобиля (Read FA)
+2. Сохранить оригинальные параметры (Read Coding → Save)
+3. Экспортировать текущую конфигурацию SVT
 ```
 
 ---
 
-## E-Sys Quick Commands
+## Быстрые команды E-Sys
 
-| Action       | Command                          |
-| :----------- | :------------------------------- |
-| Connect      | Connection → Connect (**F3**)    |
-| Disconnect   | Connection → Disconnect (**F4**) |
-| Read coding  | Read Coding (**F5**)             |
-| Write coding | Write Coding (**F6**)            |
+| Действие         | Команда                          |
+| :--------------- | :------------------------------- |
+| Подключение      | Connection → Connect (**F3**)    |
+| Отключение       | Connection → Disconnect (**F4**) |
+| Чтение кодировки | Read Coding (**F5**)             |
+| Запись кодировки | Write Coding (**F6**)            |
 
 > [!NOTE]
-> Some functions (reading DME/DDE, flashing) are only available with the
-> engine off and the ignition on.
+> Некоторые функции (чтение DME/DDE, прошивка) доступны только при
+> выключенном двигателе с включённым зажиганием.
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error  | How to check / Solution                 |
-| :--------------- | :-------------------------------------- |
-| Car not detected | Check ENET and ignition, wait 30 s      |
-| Connection error | Restart E-Sys, reconnect the cable      |
-| Wrong paths      | Set the Data/Project Directory manually |
+| Проблема / Ошибка  | Как проверить настройку / Решение           |
+| :----------------- | :------------------------------------------ |
+| Не видит машину    | Проверить ENET, зажигание, подождать 30 сек |
+| Ошибка подключения | Перезапустить E-Sys, переподключить кабель  |
+| Неверные пути      | Указать вручную Data/Project Directory      |
 
 ---
 
 > [!WARNING]
-> Always connect a battery charger during long coding sessions. A voltage
-> drop below 12 V can damage the ECUs.
+> Всегда подключайте зарядное устройство к АКБ при длительных сессиях
+> кодирования. Падение напряжения ниже 12 В может повредить блоки.

@@ -1,70 +1,68 @@
-**English** | [Русский](Radio-Settings.ru.md)
-
 # Radio Settings
 
 > [!IMPORTANT]
-> **HU_NBT, HU_CIC** — depending on the head unit generation.
+> **HU_NBT, HU_CIC** — в зависимости от поколения головного устройства.
 
 ---
 
-## Radio Region
+## Настройка региона радиоприёмника
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_NBT
-Parameters:
-- RADIO_COUNTRY → ece // Region: Europe/Russia (options: ece, usa, jpn, kor)
+Блок: HU_NBT
+Параметры:
+- RADIO_COUNTRY → ece // Регион: Европа/РФ (варианты: ece, usa, jpn, kor)
 ```
 
 ---
 
-## FM Frequency Response
+## Частотная характеристика FM
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_NBT
-Parameters:
-- FM_DEEMPHASIS → 50us // Standard for Europe and Russia (75us = USA)
+Блок: HU_NBT
+Параметры:
+- FM_DEEMPHASIS → 50us // Стандарт для Европы и России (75us = США)
 ```
 
 ---
 
-## Frequency Display in MHz
+## Отображение частоты в МГц
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_NBT
-Parameters:
-- ANZEIGE_FREQ → nicht_aktiv // Frequency in MHz (101.2) instead of kHz (10120)
+Блок: HU_NBT
+Параметры:
+- ANZEIGE_FREQ → nicht_aktiv // Частота в МГц (101.2) вместо кГц (10120)
 ```
 
 ---
 
-## Weather Band (HU_CIC, USA)
+## Погодный диапазон (HU_CIC, США)
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_CIC → 3002
-Parameters:
-- RADIO_WEATHERBAND → aktiv // NOAA Weatherband in the radio sources
+Блок: HU_CIC → 3002
+Параметры:
+- RADIO_WEATHERBAND → aktiv // NOAA Weatherband в источниках радио
 ```
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error        | How to check / Solution           |
-| :--------------------- | :-------------------------------- |
-| Poor radio reception   | Check the antenna, RADIO_COUNTRY  |
-| Distorted sound        | Set FM_DEEMPHASIS → 50us (Europe) |
-| Station name not shown | Check the station signal (RDS)    |
+| Проблема / Ошибка                | Как проверить настройку / Решение   |
+| :------------------------------- | :---------------------------------- |
+| Плохой приём радиостанций        | Проверить антенну, RADIO_COUNTRY    |
+| Искажённый звук                  | Установить FM_DEEMPHASIS → 50us     |
+| Не отображается название станции | Проверить сигнал радиостанции (RDS) |
 
 ---
 
 > [!WARNING]
-> Changing the region may affect the available frequency bands and RDS
-> functionality. Save the original values before changing them.
+> Изменение региона может повлиять на доступные частотные диапазоны
+> и функциональность RDS. Сохраните исходные значения перед изменением.

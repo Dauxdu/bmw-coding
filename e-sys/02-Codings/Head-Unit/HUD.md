@@ -1,89 +1,87 @@
-**English** | [Русский](HUD.ru.md)
-
 # HUD (Head-Up Display)
 
 > [!IMPORTANT]
-> **KOMBI, HU_NBT, HU_CIC** — HUD parameters live in KOMBI and the HU,
-> not in a separate "HUD" module.
+> **KOMBI, HU_NBT, HU_CIC** — параметры HUD находятся в KOMBI и HU,
+> а не в отдельном модуле «HUD».
 
 ---
 
-## Junction View on the HUD
+## Отображение развязок на HUD
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_NBT → 3000
-Parameters:
-- JUNCTION_VIEW_HUD → aktiv // Junction images on the HUD (default: nicht_aktiv)
+Блок: HU_NBT → 3000
+Параметры:
+- JUNCTION_VIEW_HUD → aktiv // Изображения развязок на HUD (default: nicht_aktiv)
 ```
 
 ---
 
-## ACC Distance (iBrake) in the HUD
+## Дистанция ACC (iBrake) в HUD
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_CIC → 3000
-Parameters:
-- HUD_DISTANCE_INFO → aktiv // ACC distance in the HUD — Part 1
+Блок: HU_CIC → 3000
+Параметры:
+- HUD_DISTANCE_INFO → aktiv // Дистанция ACC в HUD — Part 1
 
-ECU: KOMBI → 3008
-Parameters:
-- HUD_PIA_IBRAKE → aktiv // ACC distance in the HUD — Part 2
+Блок: KOMBI → 3008
+Параметры:
+- HUD_PIA_IBRAKE → aktiv // Дистанция ACC в HUD — Part 2
 
-ECU: KOMBI → 3000
-Parameters:
-- IBRAKE_ABSTAND_ENABLE → aktiv // ACC distance in the HUD — Part 3
+Блок: KOMBI → 3000
+Параметры:
+- IBRAKE_ABSTAND_ENABLE → aktiv // Дистанция ACC в HUD — Part 3
 ```
 
 ---
 
-## Entertainment and Phone in the HUD
+## Развлечения и телефон в HUD
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KOMBI → 3000
-Parameters:
-- HUD_ENTERTAINMENT_ENABLE → aktiv   // Entertainment menu in the HUD
-- HUD_TELEFONANRUF_ENABLE → aktiv    // Call list in the HUD
-- HUD_SPRACHEINGABE_ENABLE → aktiv   // Voice commands in the HUD
+Блок: KOMBI → 3000
+Параметры:
+- HUD_ENTERTAINMENT_ENABLE → aktiv   // Меню развлечений в HUD
+- HUD_TELEFONANRUF_ENABLE → aktiv    // Список звонков в HUD
+- HUD_SPRACHEINGABE_ENABLE → aktiv   // Голосовые команды в HUD
 ```
 
-### Parameter settings for F-series (HU_CIC)
+### Настройка параметров для F-серии (HU_CIC)
 
 ```text
-ECU: HU_CIC → 3000
-Parameters:
-- HUD_ENTERTAINMENTLIST → aktiv // "Entertainment/Telephone" checkbox in the HUD settings
-```
-
----
-
-## HUD Splash Screen Duration
-
-### Parameter settings for F-series
-
-```text
-ECU: KOMBI → 3000
-Parameters:
-- HUD_START_UP_SCREEN_ANZ_ZEIT → user // HUD splash screen time in seconds (default: 3)
+Блок: HU_CIC → 3000
+Параметры:
+- HUD_ENTERTAINMENTLIST → aktiv // Чекбокс «Entertainment/Telephone» в настройках HUD
 ```
 
 ---
 
-## Notes and Troubleshooting
+## Время заставки HUD
 
-| Problem / Error      | How to check / Solution                                   |
-| :------------------- | :-------------------------------------------------------- |
-| HUD does not turn on | Check power, that the HUD option exists, firmware version |
-| Blurry image         | Calibrate position and focus via the service menu         |
-| Junctions not shown  | Check JUNCTION_VIEW_HUD, map updates                      |
+### Настройка параметров для F-серии
+
+```text
+Блок: KOMBI → 3000
+Параметры:
+- HUD_START_UP_SCREEN_ANZ_ZEIT → user // Время заставки HUD в секундах (default: 3)
+```
+
+---
+
+## Замечания и важные моменты (Troubleshooting)
+
+| Проблема / Ошибка        | Как проверить настройку / Решение                     |
+| :----------------------- | :---------------------------------------------------- |
+| HUD не включается        | Проверить питание, наличие опции HUD, версию прошивки |
+| Изображение размыто      | Откалибровать положение и фокус через сервисное меню  |
+| Развязки не отображаются | Проверить JUNCTION_VIEW_HUD, обновление карт          |
 
 ---
 
 > [!WARNING]
-> Most HUD functions are already active on F30/F32 from 2013 onward.
-> Check the current parameter values before coding.
+> Большинство функций HUD уже активны на F30/F32 2013+. Перед
+> кодированием проверьте текущие значения параметров.

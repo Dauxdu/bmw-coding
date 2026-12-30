@@ -1,100 +1,99 @@
-**English** | [Русский](Safety-Features.ru.md)
-
 # Safety Features
 
 > [!IMPORTANT]
-> **ACSM, ICM, KAFAS, HU_NBT, BDC_BODY** — ACSM = safety module;
-> ICM = chassis; KAFAS = camera.
+> **ACSM, ICM, KAFAS, HU_NBT, BDC_BODY** — ACSM = модуль безопасности;
+> ICM = шасси; KAFAS = камера.
 
 ---
 
-## Disabling the Seat Belt Reminder
+## Отключение напоминания о ремне безопасности
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: ACSM → 3000
-Parameters:
-- SeatBeltReminder_SBR_Fahrer → nicht_aktiv              // Driver reminder (default: aktiv)
-- SeatBeltReminder_SBR_Beifahrer → nicht_aktiv           // Passenger reminder (default: aktiv)
-- SBR_FA_GWF_SBR_FA → nicht_aktiv                        // Driver reminder (alt.)
-- SBR_BF_GWF_SBR_BF → nicht_aktiv                        // Passenger reminder (alt.)
-- Initialwarnung_GWF_IW → nicht_aktiv                    // Chime on startup (default: aktiv)
-- Gurtzustandsanzeige_Fahrer_GWF_GZA_FA → nicht_aktiv    // Driver belt icon
-- Gurtzustandsanzeige_Beifahrer_GWF_GZA_BF → nicht_aktiv // Passenger belt icon
-- SBR_PreWarning_Fahrer → nicht_aktiv                    // Sound when unbuckling (driver)
-- SBR_PreWarning_Beifahrer → nicht_aktiv                 // Sound when unbuckling (passenger)
+Блок: ACSM → 3000
+Параметры:
+- SeatBeltReminder_SBR_Fahrer → nicht_aktiv              // Напоминание водителя (default: aktiv)
+- SeatBeltReminder_SBR_Beifahrer → nicht_aktiv           // Напоминание пассажира (default: aktiv)
+- SBR_FA_GWF_SBR_FA → nicht_aktiv                        // Напоминание водителя (альт.)
+- SBR_BF_GWF_SBR_BF → nicht_aktiv                        // Напоминание пассажира (альт.)
+- Initialwarnung_GWF_IW → nicht_aktiv                    // Гонг при запуске (default: aktiv)
+- Gurtzustandsanzeige_Fahrer_GWF_GZA_FA → nicht_aktiv    // Значок ремня водителя
+- Gurtzustandsanzeige_Beifahrer_GWF_GZA_BF → nicht_aktiv // Значок ремня пассажира
+- SBR_PreWarning_Fahrer → nicht_aktiv                    // Звук при отстёгивании (водитель)
+- SBR_PreWarning_Beifahrer → nicht_aktiv                 // Звук при отстёгивании (пассажир)
 
-ECU: ACSM → 3001
-Parameters:
-- GWF_SBR_WARNDAUER → werte=01 // Warning duration (default: 5A = 90 s)
+Блок: ACSM → 3001
+Параметры:
+- GWF_SBR_WARNDAUER → werte=01 // Длительность предупреждения (default: 5A = 90 сек)
 ```
 
-### Parameter settings for G-series
+### Настройка параметров для G-серии
 
 ```text
-ECU: FA → HO-WORT
-Parameters:
-- Add OI11 → Calculate FP → Code ACSM // Disable the belt chime via the FA
+Блок: FA → HO-WORT
+Параметры:
+- Добавить OI11 → Calculate FP → Code ACSM // Отключение гонга ремня через FA
 
-ECU: DKOMBI4 → 3000
-Parameters:
-- FOND_GURTSTATUS_ENABLE → inaktiv // Remove the rear passenger belt icon
-```
-
----
-
-## Removing Disclaimers in iDrive
-
-### Parameter settings for F-series
-
-```text
-ECU: HU_NBT → 3001
-Parameters:
-- LEGAL_DISCLAIMER_TIME → kein_ld        // Remove the disclaimer on iDrive startup
-- MACRO_CAM_LEGALDISCLAIMER → kein_ld    // Remove the camera/PDC disclaimer
-- MACRO_NIVICAM_LDISCLAIMER → kein_ld    // Remove the Night Vision disclaimer (if 6UK is fitted)
+Блок: DKOMBI4 → 3000
+Параметры:
+- FOND_GURTSTATUS_ENABLE → inaktiv // Убрать значок ремней задних пассажиров
 ```
 
 ---
 
-## Active Blind Spot Detection (Activation Speed)
+## Удаление дисклеймеров в iDrive
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: ICM → 3000
-Parameters:
-- C_ZSW_Aktivierunggeschwindigkeit_Funktion_low → 20_kmh // Activation threshold (default: 50_kmh)
+Блок: HU_NBT → 3001
+Параметры:
+- LEGAL_DISCLAIMER_TIME → kein_ld        // Убрать дисклеймер при запуске iDrive
+- MACRO_CAM_LEGALDISCLAIMER → kein_ld    // Убрать дисклеймер камеры/PDC
+- MACRO_NIVICAM_LDISCLAIMER → kein_ld    // Убрать дисклеймер Night Vision (при наличии 6UK)
+```
+
+---
+
+## Активная мёртвая зона (скорость активации)
+
+### Настройка параметров для F-серии
+
+```text
+Блок: ICM → 3000
+Параметры:
+- C_ZSW_Aktivierunggeschwindigkeit_Funktion_low → 20_kmh // Порог активации (default: 50_kmh)
 ```
 
 > [!NOTE]
-> Do not set it below 20 km/h. The default is 50 km/h.
+> Не устанавливать ниже 20 км/ч. Значение по умолчанию — 50 км/ч.
 
 ---
 
-## Disabling the Horn on Lock (G-series)
+## Отключение клаксона при закрытии (G-series)
 
-### Parameter settings for G-series
+### Настройка параметров для G-серии
 
 ```text
-ECU: BDC_BODY → 7083
-Parameters:
-- AM_HORN_AT_SECURE → nicht_aktiv // Remove the horn when locking with the engine running
+Блок: BDC_BODY → 7083
+Параметры:
+- AM_HORN_AT_SECURE → nicht_aktiv // Убрать клаксон при закрытии с заведённым двигателем
 ```
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error                  | How to check / Solution                                        |
-| :------------------------------- | :------------------------------------------------------------- |
-| Belt chime does not turn off     | Check all 9 ACSM parameters + GWF_SBR_WARNDAUER                |
-| Disclaimer still shows           | Check LEGAL_DISCLAIMER_TIME + MACRO_CAM_LEGALDISCLAIMER        |
-| Blind spot detection not working | Check that the option exists, C_ZSW_Aktivierunggeschwindigkeit |
+| Проблема / Ошибка         | Как проверить настройку / Решение                           |
+| :------------------------ | :---------------------------------------------------------- |
+| Гонг ремня не отключается | Проверить все 9 параметров ACSM + GWF_SBR_WARNDAUER         |
+| Дисклеймер остаётся       | Проверить LEGAL_DISCLAIMER_TIME + MACRO_CAM_LEGALDISCLAIMER |
+| Мёртвая зона не работает  | Проверить наличие опции, C_ZSW_Aktivierunggeschwindigkeit   |
 
 ---
 
 > [!WARNING]
-> Disabling seat belt reminders reduces safety. In some countries this may
-> be illegal. Use at your own risk.
+> Отключение напоминаний о ремне безопасности снижает уровень
+> безопасности. В ряде стран это может быть незаконно. Используйте
+> на свой страх и риск.

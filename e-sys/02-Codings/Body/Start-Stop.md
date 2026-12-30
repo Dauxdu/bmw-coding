@@ -1,125 +1,123 @@
-**English** | [Русский](Start-Stop.ru.md)
-
 # Start-Stop (MSA)
 
 > [!IMPORTANT]
-> **CAS, FEM_BODY, BDC_BODY, DME/DDE** — depending on the vehicle series.
-> F01/F10 → CAS; F20/F30 → FEM_BODY; G-series → DME/DDE.
+> **CAS, FEM_BODY, BDC_BODY, DME/DDE** — в зависимости от серии
+> автомобиля. F01/F10 → CAS; F20/F30 → FEM_BODY; G-series → DME/DDE.
 
 ---
 
-## Remember the Last Start-Stop Setting
+## Запоминание последней настройки Start-Stop
 
-### Parameter settings for F-series (F01, F10, F25)
+### Настройка параметров для F-серии (F01, F10, F25)
 
 ```text
-ECU: CAS → 3000
-Parameters:
-- TCM_MSA_MEMORY → aktiv // Remember the last state of the MSA button
+Блок: CAS → 3000
+Параметры:
+- TCM_MSA_MEMORY → aktiv // Память последнего состояния кнопки MSA
 ```
 
-### Parameter settings for F-series (F20, F30, F34)
+### Настройка параметров для F-серии (F20, F30, F34)
 
 ```text
-ECU: FEM_BODY → 3023
-Parameters:
-- TCM_MSA_MEMORY → aktiv // Remember the last state of the MSA button
+Блок: FEM_BODY → 3023
+Параметры:
+- TCM_MSA_MEMORY → aktiv // Память последнего состояния кнопки MSA
 ```
 
-### Parameter settings for G-series
+### Настройка параметров для G-серии
 
 ```text
-ECU: DME/DDE → 3000
-Parameters:
-- TCM_MSA_MEMORY → verbaut // Remember the last state (engine OFF, ignition ON)
+Блок: DME/DDE → 3000
+Параметры:
+- TCM_MSA_MEMORY → verbaut // Память последнего состояния (двигатель ВЫКЛ, зажигание ВКЛ)
 ```
 
 > [!NOTE]
-> The system remembers the last state of the Start-Stop button and
-> restores it on the next engine start.
+> Система запоминает последнее состояние кнопки Start-Stop и
+> восстанавливает его при следующем запуске двигателя.
 
 ---
 
-## Start-Stop Off by Default
+## Start-Stop выключен по умолчанию
 
-### Parameter settings for F-series (F01, F10, F25)
-
-```text
-ECU: CAS → 3000
-Parameters:
-- TC_MSA_DEFAULT_OFF → aktiv // MSA off on every start
-```
-
-### Parameter settings for F-series (F20, F30, F34)
+### Настройка параметров для F-серии (F01, F10, F25)
 
 ```text
-ECU: FEM_BODY → 3023
-Parameters:
-- TCM_MSA_DEFAULT_OFF → aktiv // MSA off on every start
+Блок: CAS → 3000
+Параметры:
+- TC_MSA_DEFAULT_OFF → aktiv // MSA выключена при каждом запуске
 ```
 
-### Parameter settings for G-series
+### Настройка параметров для F-серии (F20, F30, F34)
 
 ```text
-ECU: DME/DDE → 3000
-Parameters:
-- TC_MSA_DEFAULT_OFF → verbaut // MSA off on every start
+Блок: FEM_BODY → 3023
+Параметры:
+- TCM_MSA_DEFAULT_OFF → aktiv // MSA выключена при каждом запуске
 ```
 
-### Values
+### Настройка параметров для G-серии
 
-| State               | Value         |
-| :------------------ | :------------ |
-| Default (F-series)  | nicht_aktiv   |
-| Default (G-series)  | nicht_verbaut |
-| Modified (F-series) | aktiv         |
-| Modified (G-series) | verbaut       |
+```text
+Блок: DME/DDE → 3000
+Параметры:
+- TC_MSA_DEFAULT_OFF → verbaut // MSA выключена при каждом запуске
+```
+
+### Таблица значений
+
+| Состояние               | Значение      |
+| :---------------------- | :------------ |
+| По умолчанию (F-series) | nicht_aktiv   |
+| По умолчанию (G-series) | nicht_verbaut |
+| Изменённое (F-series)   | aktiv         |
+| Изменённое (G-series)   | verbaut       |
 
 ---
 
-## Eco Pro Does Not Enable Start-Stop
+## Eco Pro не включает Start-Stop
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3023
-Parameters:
-- ECO_CONF_MSA → nicht_aktiv // Eco Pro mode does not activate MSA
+Блок: FEM_BODY → 3023
+Параметры:
+- ECO_CONF_MSA → nicht_aktiv // Режим Eco Pro не активирует MSA
 ```
 
-### Parameter settings for G-series
+### Настройка параметров для G-серии
 
 ```text
-ECU: HU_MGU → 3008
-Parameters:
-- FES_ECO_CONF_MSA → nicht_aktiv // Eco Pro mode does not activate MSA
-```
-
----
-
-## Disabling the MSA Notification in the Instrument Cluster
-
-### Parameter settings for F-series
-
-```text
-ECU: KOMBI → 3000
-Parameters:
-- MSA_VERFUEGBARANZEIGE_ENABLE → nicht_aktiv // Remove "Auto Start-Stop Off" from KOMBI
+Блок: HU_MGU → 3008
+Параметры:
+- FES_ECO_CONF_MSA → nicht_aktiv // Режим Eco Pro не активирует MSA
 ```
 
 ---
 
-## Notes and Troubleshooting
+## Отключение уведомления MSA на приборной панели
 
-| Problem / Error               | How to check / Solution                           |
-| :---------------------------- | :------------------------------------------------ |
-| Setting is not saved          | Check TCM_MSA_MEMORY, update the ECU firmware     |
-| MSA behaves incorrectly       | Check the battery and sensors, run the adaptation |
-| Error after coding a G-series | Make sure: engine OFF, ignition ON                |
+### Настройка параметров для F-серии
+
+```text
+Блок: KOMBI → 3000
+Параметры:
+- MSA_VERFUEGBARANZEIGE_ENABLE → nicht_aktiv // Убрать «Auto Start-Stop Off» на KOMBI
+```
+
+---
+
+## Замечания и важные моменты (Troubleshooting)
+
+| Проблема / Ошибка                 | Как проверить настройку / Решение                      |
+| :-------------------------------- | :----------------------------------------------------- |
+| Настройка не сохраняется          | Проверить TCM_MSA_MEMORY, обновить прошивку блока      |
+| MSA работает некорректно          | Проверить состояние АКБ, датчиков, выполнить адаптацию |
+| Ошибка после кодирования G-series | Убедиться: двигатель ВЫКЛ, зажигание ВКЛ               |
 
 ---
 
 > [!WARNING]
-> On G-series, DME/DDE coding must be done strictly with the **engine off**
-> and the **ignition on**. Breaking this order can damage the engine
-> control unit.
+> Для G-серии прошивка DME/DDE выполняется строго при **выключенном
+> двигателе** с **включённым зажиганием**. Нарушение порядка может
+> повредить блок управления двигателем.

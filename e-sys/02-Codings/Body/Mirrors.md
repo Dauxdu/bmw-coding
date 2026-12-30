@@ -1,5 +1,3 @@
-**English** | [Русский](Mirrors.ru.md)
-
 # Mirrors
 
 > [!IMPORTANT]
@@ -7,71 +5,71 @@
 
 ---
 
-## Folding/Unfolding the Mirrors from the Key
+## Складывание/раскладывание зеркал с ключа
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3110
-Parameters:
-- ASP_AUSKLAPPEN_NACH_KOMFORTSCHLIESSEN → aktiv // Unfold mirrors on unlock
-- ASP_BEIKLAPPEN_BEI_KOMFORTSCHLIESSEN → aktiv  // Fold mirrors on lock
-- ASP_GESCHWINDIGKEIT_AUTO_AUSKLAPPEN → 14      // Auto-unfold at 20 km/h (HEX)
-- ASP_MAX_GESCHWINDIGKEIT_BEIKLAPPEN → FF       // Max. folding speed (FF = 255 km/h)
+Блок: FEM_BODY → 3110
+Параметры:
+- ASP_AUSKLAPPEN_NACH_KOMFORTSCHLIESSEN → aktiv // Разложить зеркала при разблокировке
+- ASP_BEIKLAPPEN_BEI_KOMFORTSCHLIESSEN → aktiv  // Сложить зеркала при закрытии
+- ASP_GESCHWINDIGKEIT_AUTO_AUSKLAPPEN → 14      // Авто-раскладывание при 20 км/ч (HEX)
+- ASP_MAX_GESCHWINDIGKEIT_BEIKLAPPEN → FF       // Макс. скорость складывания (FF = 255 км/ч)
 ```
 
-### Speed values
+### Таблица значений скорости
 
-| Speed             | HEX |
+| Скорость          | HEX |
 | :---------------- | :-- |
-| 20 km/h           | 14  |
-| 40 km/h (default) | 28  |
-| No limit          | FF  |
+| 20 км/ч           | 14  |
+| 40 км/ч (default) | 28  |
+| Без ограничения   | FF  |
 
 > [!NOTE]
-> `ASP_MAX_GESCHWINDIGKEIT_BEIKLAPPEN` must be ≥ the value of
-> `ASP_GESCHWINDIGKEIT_AUTO_AUSKLAPPEN`. The mirrors fold when the "Lock"
-> button on the key is held and unfold on unlock or when the set speed
-> is reached.
+> `ASP_MAX_GESCHWINDIGKEIT_BEIKLAPPEN` должно быть ≥ значения
+> `ASP_GESCHWINDIGKEIT_AUTO_AUSKLAPPEN`. Зеркала складываются при
+> удержании кнопки «Закрыть» на ключе и раскладываются при
+> разблокировке или достижении заданной скорости.
 
 ---
 
-## Passenger Mirror Parking Tilt (G-series)
+## Парковочный наклон правого зеркала (G-series)
 
-### Parameter settings for G-series
+### Настройка параметров для G-серии
 
 ```text
-ECU: BDC_BODY → 3110
-Parameters:
-- ASP_BORDSTEINAUTOMATIK_DELTA → 5A // Right mirror tilt angle in reverse gear
+Блок: BDC_BODY → 3110
+Параметры:
+- ASP_BORDSTEINAUTOMATIK_DELTA → 5A // Угол наклона правого зеркала при задней передаче
 ```
 
-### Angle values
+### Таблица значений угла
 
-| Tilt angle    | Value (HEX) |
-| :------------ | :---------- |
-| 90° (default) | 5A          |
-| 80°           | 50          |
-| 70°           | 46          |
-| 59°           | 3B          |
+| Угол наклона  | Значение (HEX) |
+| :------------ | :------------- |
+| 90° (default) | 5A             |
+| 80°           | 50             |
+| 70°           | 46             |
+| 59°           | 3B             |
 
 > [!NOTE]
-> When reverse gear is engaged, the right mirror tilts down to show the
-> curb. It returns to its original position above 15–20 km/h or when
-> shifting to D/P.
+> При включении задней передачи правое зеркало наклоняется вниз для
+> обзора бордюра. Возвращается в исходное положение при скорости
+> выше 15–20 км/ч или переключении в D/P.
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error       | How to check / Solution                                                  |
-| :-------------------- | :----------------------------------------------------------------------- |
-| Mirror does not tilt  | Check ASP_BORDSTEINAUTOMATIK_DELTA, run the mirror adaptation            |
-| Mirrors do not fold   | Check ASP_BEIKLAPPEN_BEI_KOMFORTSCHLIESSEN and that power folding exists |
-| Mirrors do not unfold | Check ASP_GESCHWINDIGKEIT_AUTO_AUSKLAPPEN                                |
+| Проблема / Ошибка         | Как проверить настройку / Решение                                      |
+| :------------------------ | :--------------------------------------------------------------------- |
+| Зеркало не наклоняется    | Проверить ASP_BORDSTEINAUTOMATIK_DELTA, выполнить адаптацию зеркал     |
+| Зеркала не складываются   | Проверить ASP_BEIKLAPPEN_BEI_KOMFORTSCHLIESSEN, наличие электропривода |
+| Зеркала не раскладываются | Проверить ASP_GESCHWINDIGKEIT_AUTO_AUSKLAPPEN                          |
 
 ---
 
 > [!WARNING]
-> After changing mirror parameters, it is recommended to calibrate them
-> via the service menu or a diagnostic scanner.
+> После изменений в параметрах зеркал рекомендуется выполнить
+> калибровку через сервисное меню или диагностический сканер.

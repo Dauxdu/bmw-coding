@@ -1,5 +1,3 @@
-**English** | [Русский](LDW.ru.md)
-
 # LDW (Lane Departure Warning)
 
 > [!IMPORTANT]
@@ -7,32 +5,32 @@
 
 ---
 
-## Changing the LDW Activation Speed
+## Изменение скорости срабатывания LDW
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KAFAS2 → 3020
-Parameters:
-- THRV_AVAI_TLC_HIGH → 3C // Upper LDW speed threshold (3C = 60 km/h)
-- THRV_AVAI_TLC_LOW → 37  // Lower LDW speed threshold (37 = 55 km/h)
+Блок: KAFAS2 → 3020
+Параметры:
+- THRV_AVAI_TLC_HIGH → 3C // Верхний порог скорости LDW (3C = 60 км/ч)
+- THRV_AVAI_TLC_LOW → 37  // Нижний порог скорости LDW (37 = 55 км/ч)
 ```
 
 > [!NOTE]
-> Factory values depend on the market.
+> Заводские значения зависят от рынка.
 
-### Parameter settings for G-series
+### Настройка параметров для G-серии
 
 ```text
-ECU: KAFAS → 3103
-Parameters:
-- LDW_C_THRESHOLD_VELOCITY_AVAILABILITY_HIGH → user // Upper threshold (HEX, km/h)
-- LDW_C_THRESHOLD_VELOCITY_AVAILABILITY_LOW → user  // Lower threshold (HEX, km/h)
+Блок: KAFAS → 3103
+Параметры:
+- LDW_C_THRESHOLD_VELOCITY_AVAILABILITY_HIGH → user // Верхний порог (HEX, км/ч)
+- LDW_C_THRESHOLD_VELOCITY_AVAILABILITY_LOW → user  // Нижний порог (HEX, км/ч)
 ```
 
-### Speed values
+### Таблица значений скорости
 
-| HEX | km/h |
+| HEX | км/ч |
 | :-- | :--- |
 | 28  | 40   |
 | 32  | 50   |
@@ -43,46 +41,46 @@ Parameters:
 
 ---
 
-## Enabling/Disabling LDW
+## Включение/отключение LDW
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KAFAS2 → 3020
-Parameters:
-- TLC_ON_OFF → TLC_on_F020_F030_F025 // Enable LDW
+Блок: KAFAS2 → 3020
+Параметры:
+- TLC_ON_OFF → TLC_on_F020_F030_F025 // Включение LDW
 ```
 
 > [!NOTE]
-> The KOMBI parameters are only needed when retrofitting LDW. If LDW was
-> fitted at the factory, they are already enabled.
+> Параметры KOMBI нужны только при дооснащении LDW. Если LDW есть
+> с завода, они уже включены.
 
 ---
 
-## Road Edge and Curb Detection
+## Распознавание обочины и бордюра
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KAFAS2 → 3000
-Parameters:
-- ROAD_EDGE_WARNING_ENABLED → 01 // Road edge + curb in LDW (default: road_edge_detection_disabled = 00)
-- ROAD_EDGE_DISTANCE_SHIFT       // Road edge threshold offset (default: value_1 = 00 00 00 64)
+Блок: KAFAS2 → 3000
+Параметры:
+- ROAD_EDGE_WARNING_ENABLED → 01 // Обочина + бордюр в LDW (default: road_edge_detection_disabled = 00)
+- ROAD_EDGE_DISTANCE_SHIFT       // Смещение порога до края дороги (default: value_1 = 00 00 00 64)
 ```
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error      | How to check / Solution                               |
-| :------------------- | :---------------------------------------------------- |
-| LDW does not trigger | Check the speed, TLC_ON_OFF, that the camera is clean |
-| False alarms         | Raise the speed thresholds, check the lane markings   |
-| KAFAS error          | Calibrate the camera, check its mounting              |
+| Проблема / Ошибка   | Как проверить настройку / Решение                |
+| :------------------ | :----------------------------------------------- |
+| LDW не срабатывает  | Проверить скорость, TLC_ON_OFF, чистоту камеры   |
+| Ложные срабатывания | Увеличить пороги скорости, проверить разметку    |
+| Ошибка в KAFAS      | Выполнить калибровку камеры, проверить крепление |
 
 ---
 
 > [!WARNING]
-> On the F30, `TLC_ON_OFF = 01` (enabled) from the factory. If it is `00`,
-> the system will be completely inactive. Parameters may be reset after
-> camera calibration.
+> На F30 с завода `TLC_ON_OFF = 01` (включено). Если там `00`, система
+> будет полностью неактивна. После калибровки камеры параметры
+> могут сброситься.

@@ -1,67 +1,65 @@
-**English** | [Русский](Headlamp-Washers.ru.md)
-
-# Headlamp Washers
+# Headlamp Washers (Омыватель фар)
 
 > [!IMPORTANT]
-> **FEM_BODY** — requires headlamp washers to be installed (Cold Weather Package).
+> **FEM_BODY** — требуется наличие омывателя фар (Cold Weather Package).
 
 ---
 
-## Disabling the Headlamp Washers Completely
+## Полное отключение омывателя фар
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3080
-Parameters:
-- WW_SCHEINWERFERREINIGUNG → nicht_aktiv // Disable completely (default: aktiv)
+Блок: FEM_BODY → 3080
+Параметры:
+- WW_SCHEINWERFERREINIGUNG → nicht_aktiv // Полное отключение (default: aktiv)
 ```
 
 ---
 
-## Fine-Tuning the Washers
+## Тонкая настройка омывателя
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3080
-Parameters:
-- WW_ANZAHL_SPRITZIMPULSE_SRA → 3_Impulse          // Number of spray pulses (default: 2_Impulse)
-- WW_ANZAHL_WASCHBET_ZUR_SRA → user                // Number of windshield washes before activation (default: 10)
-- WW_DAUER_SPRITZIMPULSE_SRA → werte=0A            // Pulse duration (HEX × 100 ms, default: 0A = 1000 ms)
-- WW_SRA_GESCHWINDIGKEITS_DEAKTIVIERUNG → werte=82 // Max. activation speed (HEX, default: 82 = 130 km/h)
-- WW_PAUSE_SPRITZIMPULSE_SRA → werte=0A            // Pause between pulses (HEX × 100 ms)
-- WW_SRA_SPERRZEIT → werte=0A                      // Time before re-activation (HEX × 1 min)
+Блок: FEM_BODY → 3080
+Параметры:
+- WW_ANZAHL_SPRITZIMPULSE_SRA → 3_Impulse          // Кол-во импульсов (default: 2_Impulse)
+- WW_ANZAHL_WASCHBET_ZUR_SRA → user                // Кол-во омываний до активации (default: 10)
+- WW_DAUER_SPRITZIMPULSE_SRA → werte=0A            // Длительность импульса (HEX × 100 мс, default: 0A = 1000 мс)
+- WW_SRA_GESCHWINDIGKEITS_DEAKTIVIERUNG → werte=82 // Макс. скорость активации (HEX, default: 82 = 130 км/ч)
+- WW_PAUSE_SPRITZIMPULSE_SRA → werte=0A            // Пауза между импульсами (HEX × 100 мс)
+- WW_SRA_SPERRZEIT → werte=0A                      // Время до повторной активации (HEX × 1 мин)
 
-ECU: FEM_BODY → 3081
-Parameters:
-- WW_ANZAHL_NACHWISCHZ_FRONT → 3_mal_Nachwischen   // Number of wiper passes after washing
+Блок: FEM_BODY → 3081
+Параметры:
+- WW_ANZAHL_NACHWISCHZ_FRONT → 3_mal_Nachwischen   // Кол-во проходов дворников после омывания
 ```
 
 ---
 
-## Wipers Finish Their Cycle After Ignition Off
+## Дворники завершают цикл после выключения зажигания
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY
-Parameters:
-- WW_ZYCLUS_VOLLEND_KLR_AUS → aktiv // Wipers do not stop mid-glass when the ignition is switched off
+Блок: FEM_BODY
+Параметры:
+- WW_ZYCLUS_VOLLEND_KLR_AUS → aktiv // Дворники не останавливаются посреди стекла при выкл. зажигания
 ```
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error        | How to check / Solution                                          |
-| :--------------------- | :--------------------------------------------------------------- |
-| Washers do not work    | Check WW_SCHEINWERFERREINIGUNG and that the option is installed  |
-| Activates too often    | Increase WW_ANZAHL_WASCHBET_ZUR_SRA                              |
-| High fluid consumption | Decrease WW_ANZAHL_SPRITZIMPULSE_SRA, WW_DAUER_SPRITZIMPULSE_SRA |
+| Проблема / Ошибка        | Как проверить настройку / Решение                                 |
+| :----------------------- | :---------------------------------------------------------------- |
+| Омыватель не работает    | Проверить WW_SCHEINWERFERREINIGUNG, наличие опции                 |
+| Слишком частая активация | Увеличить WW_ANZAHL_WASCHBET_ZUR_SRA                              |
+| Большой расход жидкости  | Уменьшить WW_ANZAHL_SPRITZIMPULSE_SRA, WW_DAUER_SPRITZIMPULSE_SRA |
 
 ---
 
 > [!WARNING]
-> Disabling the headlamp washers reduces safety in winter.
-> Headlights can get dirty and lose effectiveness.
+> Отключение омывателя фар снижает безопасность в зимний период.
+> Фары могут загрязняться и терять эффективность.

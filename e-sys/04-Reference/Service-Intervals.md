@@ -1,67 +1,65 @@
-**English** | [Русский](Service-Intervals.ru.md)
-
 # Service Intervals (FA Codes)
 
 > [!IMPORTANT]
-> **FA (Vehicle Order)** — service interval codes are added via the FA
-> editor in E-Sys.
+> **FA (Vehicle Order)** — коды интервалов ТО добавляются через
+> редактор FA в E-Sys.
 
 ---
 
-## Service Interval Codes
+## Таблица кодов интервалов ТО
 
-| Code    | Interval              | Description       |
-| :------ | :-------------------- | :---------------- |
-| **8KA** | 30,000 km / 24 months | Longlife maximum  |
-| **8KB** | 25,000 km / 24 months | Longlife          |
-| **8KC** | 24,000 km / 24 months | Standard          |
-| **8KD** | 12,000 km / 24 months | Shortened         |
-| **8KE** | 30,000 km / 12 months | Time-based        |
-| **8KF** | 25,000 km / 12 months | Time-based        |
-| **8KG** | 20,000 km / 18 months | Compromise        |
-| **8KH** | 20,000 km / 12 months | Frequent          |
-| **8KK** | 15,000 km / 18 months | Shortened         |
-| **8KL** | 15,000 km / 12 months | Frequent (city)   |
-| **8KM** | 12,000 km / 12 months | Very frequent     |
-| **8KN** | 10,000 km / 12 months | Severe conditions |
-| **8KP** | 8,000 km / 12 months  | Most frequent     |
+| Код     | Интервал           | Описание              |
+| :------ | :----------------- | :-------------------- |
+| **8KA** | 30 000 км / 24 мес | Longlife максимальный |
+| **8KB** | 25 000 км / 24 мес | Longlife              |
+| **8KC** | 24 000 км / 24 мес | Стандартный           |
+| **8KD** | 12 000 км / 24 мес | Укороченный           |
+| **8KE** | 30 000 км / 12 мес | По времени            |
+| **8KF** | 25 000 км / 12 мес | По времени            |
+| **8KG** | 20 000 км / 18 мес | Компромиссный         |
+| **8KH** | 20 000 км / 12 мес | Частый                |
+| **8KK** | 15 000 км / 18 мес | Укороченный           |
+| **8KL** | 15 000 км / 12 мес | Частый (город)        |
+| **8KM** | 12 000 км / 12 мес | Очень частый          |
+| **8KN** | 10 000 км / 12 мес | Тяжёлые условия       |
+| **8KP** | 8 000 км / 12 мес  | Максимально частый    |
 
 ---
 
-## How to Apply
+## Порядок применения
 
 ```text
-1. Open the vehicle in E-Sys
-2. Go to the FA editor
-3. Add the required code (e.g. 8KL)
-4. Remove the old interval code (if any)
-5. Click "Calculate FP"
-6. Code the ECUs: DDE/DME, KOMBI
+1. Открыть автомобиль в E-Sys
+2. Перейти в редактор FA
+3. Добавить нужный код (например, 8KL)
+4. Удалить старый код интервала (если есть)
+5. Нажать «Calculate FP»
+6. Закодировать блоки: DDE/DME, KOMBI
 ```
 
 ---
 
-## Choosing a Code
+## Рекомендации по выбору
 
-| Operating conditions           | Recommended code |
-| :----------------------------- | :--------------- |
-| City, short trips              | 8KL / 8KM        |
-| Mixed driving                  | 8KC / 8KD        |
-| Highway, calm driving          | 8KA / 8KB        |
-| Severe conditions (dust, cold) | 8KN / 8KP        |
+| Условия эксплуатации          | Рекомендуемый код |
+| :---------------------------- | :---------------- |
+| Город, короткие поездки       | 8KL / 8KM         |
+| Смешанный цикл                | 8KC / 8KD         |
+| Трасса, спокойная езда        | 8KA / 8KB         |
+| Тяжёлые условия (пыль, холод) | 8KN / 8KP         |
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error         | How to check / Solution                                     |
-| :---------------------- | :---------------------------------------------------------- |
-| Interval did not change | Check that the old code was removed and the FP recalculated |
-| Error when coding DME   | Make sure: engine OFF, ignition ON                          |
+| Проблема / Ошибка          | Как проверить настройку / Решение               |
+| :------------------------- | :---------------------------------------------- |
+| Интервал не изменился      | Проверить, что старый код удалён, FP пересчитан |
+| Ошибка при кодировании DME | Убедиться: двигатель ВЫКЛ, зажигание ВКЛ        |
 
 ---
 
 > [!WARNING]
-> Code DDE/DME and KOMBI strictly with the **engine off** and the
-> **ignition on**. After an oil change, reset the service indicator via the
-> service menu or a diagnostic scanner.
+> Прошивать DDE/DME и KOMBI строго на **выключенном двигателе** с
+> **включённым зажиганием**. После замены масла выполните сброс через
+> сервисное меню или диагностический сканер.

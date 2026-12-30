@@ -1,55 +1,53 @@
-**English** | [Русский](Turn-Signals.ru.md)
-
-# Turn Signals
+# Turn Signals (Поворотники)
 
 > [!IMPORTANT]
 > **FEM_BODY, KOMBI, HU_NBT** — F-series → FEM_BODY.
-> HUD indication requires the 6WA (Extended) display.
+> HUD-индикация требует дисплей 6WA (Extended).
 
 ---
 
-## Non-Latching (Soft) Turn Signals
+## Нефиксируемые (мягкие) поворотники
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3075
-Parameters:
-- FS_TYP_SZL → nicht_rastend // Non-latching turn signal stalk (default: rastend)
+Блок: FEM_BODY → 3075
+Параметры:
+- FS_TYP_SZL → nicht_rastend // Нефиксируемый рычаг поворотника (default: rastend)
 
-ECU: FEM_BODY → 3140
-Parameters:
-- LIN_VARIANTE_SZL → szl_aic_4Band_fla // SZL variant for soft turn signals
+Блок: FEM_BODY → 3140
+Параметры:
+- LIN_VARIANTE_SZL → szl_aic_4Band_fla // Вариант SZL для мягких поворотников
 ```
 
-### LIN_VARIANTE_SZL breakdown
+### Расшифровка LIN_VARIANTE_SZL
 
-| Abbreviation | Meaning                         |
+| Аббревиатура | Значение                        |
 | :----------- | :------------------------------ |
 | szl          | Steering column formwork center |
 | aic          | Automatic interval control      |
-| 4Band        | 4-position switch               |
+| 4Band        | 4-позиционный переключатель     |
 | fla          | Front light assist              |
 
 > [!NOTE]
-> A light tap on the stalk turns the signal on for 3–5 flashes without
-> latching. Handy for lane changes.
+> Лёгкое нажатие на рычаг включает поворотник на 3–5 миганий без
+> фиксации. Удобно для перестроений.
 
 ---
 
-## Number of Turn Signal Flashes
+## Количество миганий поворотника
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3060
-Parameters:
-- BLINKZYKLEN_ANZAHL_TIPP → werte=X-1 // Number of flashes (default: 02 = 3 flashes)
+Блок: FEM_BODY → 3060
+Параметры:
+- BLINKZYKLEN_ANZAHL_TIPP → werte=X-1 // Количество миганий (default: 02 = 3 мигания)
 ```
 
-### Values
+### Таблица значений
 
-| Flashes     | HEX (werte) |
+| Миганий     | HEX (werte) |
 | :---------- | :---------- |
 | 3 (default) | 02          |
 | 4           | 03          |
@@ -57,88 +55,88 @@ Parameters:
 
 ---
 
-## LED Turn Signals (Replacing Bulbs with LEDs)
+## LED-поворотники (замена ламп на LED)
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3061
-Parameters:
-- FRA_V_L_KALTUEBERWACHUNG → nicht_aktiv  // Disable cold monitoring, front left
-- FRA_V_L_WARMUEBERWACHUNG → nicht_aktiv  // Disable warm monitoring, front left
-- FRA_V_L_IS_LED → aktiv                  // Enable LED detection, front left
-- FRA_V_R_KALTUEBERWACHUNG → nicht_aktiv  // Disable cold monitoring, front right
-- FRA_V_R_WARMUEBERWACHUNG → nicht_aktiv  // Disable warm monitoring, front right
-- FRA_V_R_IS_LED → aktiv                  // Enable LED detection, front right
+Блок: FEM_BODY → 3061
+Параметры:
+- FRA_V_L_KALTUEBERWACHUNG → nicht_aktiv  // Отключить холодный мониторинг передний левый
+- FRA_V_L_WARMUEBERWACHUNG → nicht_aktiv  // Отключить тёплый мониторинг передний левый
+- FRA_V_L_IS_LED → aktiv                  // Включить распознавание LED передний левый
+- FRA_V_R_KALTUEBERWACHUNG → nicht_aktiv  // Отключить холодный мониторинг передний правый
+- FRA_V_R_WARMUEBERWACHUNG → nicht_aktiv  // Отключить тёплый мониторинг передний правый
+- FRA_V_R_IS_LED → aktiv                  // Включить распознавание LED передний правый
 
-ECU: FEM_BODY/REM → 3061
-Parameters:
-- FRA_H_L_KALTUEBERWACHUNG → nicht_aktiv  // Disable cold monitoring, rear left
-- FRA_H_L_WARMUEBERWACHUNG → nicht_aktiv  // Disable warm monitoring, rear left
-- FRA_H_L_IS_LED → aktiv                  // Enable LED detection, rear left
-- FRA_H_R_KALTUEBERWACHUNG → nicht_aktiv  // Disable cold monitoring, rear right
-- FRA_H_R_WARMUEBERWACHUNG → nicht_aktiv  // Disable warm monitoring, rear right
-- FRA_H_R_IS_LED → aktiv                  // Enable LED detection, rear right
+Блок: FEM_BODY/REM → 3061
+Параметры:
+- FRA_H_L_KALTUEBERWACHUNG → nicht_aktiv  // Отключить холодный мониторинг задний левый
+- FRA_H_L_WARMUEBERWACHUNG → nicht_aktiv  // Отключить тёплый мониторинг задний левый
+- FRA_H_L_IS_LED → aktiv                  // Включить распознавание LED задний левый
+- FRA_H_R_KALTUEBERWACHUNG → nicht_aktiv  // Отключить холодный мониторинг задний правый
+- FRA_H_R_WARMUEBERWACHUNG → nicht_aktiv  // Отключить тёплый мониторинг задний правый
+- FRA_H_R_IS_LED → aktiv                  // Включить распознавание LED задний правый
 ```
 
 > [!NOTE]
-> Without these parameters, LED bulbs flicker because of the pulsed
-> filament check performed every 4 minutes. Recommended bulbs:
-> CREE 30W XB-D5 LED.
+> Без этих параметров LED-лампы вызывают мерцание из-за импульсной
+> проверки целостности нити накала каждые 4 минуты. Рекомендуемые
+> лампы: CREE 30W XB-D5 LED.
 
 ---
 
-## Turn Signal Indication in the HUD
+## Индикация поворотников в HUD
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: HU_NBT → 3001
-Parameters:
-- HUD_TURNSIGNAL → aktiv // Turn signals in the HUD (Part 1)
+Блок: HU_NBT → 3001
+Параметры:
+- HUD_TURNSIGNAL → aktiv // Поворотники в HUD (Part 1)
 
-ECU: KOMBI → 3008
-Parameters:
-- HUD_PIA_BLINKER → aktiv // Turn signals in the HUD (Part 2)
+Блок: KOMBI → 3008
+Параметры:
+- HUD_PIA_BLINKER → aktiv // Поворотники в HUD (Part 2)
 
-ECU: KOMBI → 3000
-Parameters:
-- BLINKER_HUD_ENABLE → aktiv // Turn signals in the HUD (Part 3)
+Блок: KOMBI → 3000
+Параметры:
+- BLINKER_HUD_ENABLE → aktiv // Поворотники в HUD (Part 3)
 ```
 
 > [!NOTE]
-> Only works on 6WA (Extended) displays.
+> Работает только на дисплеях 6WA (Extended).
 
 ---
 
-## Disabling the Front Side Markers
+## Отключение передних боковых габаритов
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: FEM_BODY → 3063
-Parameters:
-- MAPPING_SIDEMARKER_L_OUTPUT → off // Left side marker off (default: fra_v_l)
-- MAPPING_SIDEMARKER_R_OUTPUT → off // Right side marker off (default: fra_v_r)
+Блок: FEM_BODY → 3063
+Параметры:
+- MAPPING_SIDEMARKER_L_OUTPUT → off // Левый боковой габарит выключен (default: fra_v_l)
+- MAPPING_SIDEMARKER_R_OUTPUT → off // Правый боковой габарит выключен (default: fra_v_r)
 ```
 
 > [!NOTE]
-> Relevant for US cars with amber side markers in the headlights.
-> The turn signal repeater function is kept.
+> Актуально для US-машин с янтарными боковыми габаритами в фарах.
+> Функция повторителя поворота сохраняется.
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error               | How to check / Solution                                               |
-| :---------------------------- | :-------------------------------------------------------------------- |
-| Soft turn signals do not work | Check FS_TYP_SZL + LIN_VARIANTE_SZL and steering column compatibility |
-| LEDs flicker                  | Check all `FRA_*_IS_LED` and `FRA_*_UEBERWACHUNG` parameters          |
-| Turn signals not in the HUD   | Make sure 6WA is present; the function does not work on the F30       |
+| Проблема / Ошибка              | Как проверить настройку / Решение                                      |
+| :----------------------------- | :--------------------------------------------------------------------- |
+| Мягкие поворотники не работают | Проверить FS_TYP_SZL + LIN_VARIANTE_SZL, совместимость рулевой колонки |
+| LED мерцают                    | Проверить все параметры `FRA_*_IS_LED` и `FRA_*_UEBERWACHUNG`          |
+| Поворотники не в HUD           | Убедиться в наличии 6WA; на F30 функция не работает                    |
 
 ---
 
 > [!WARNING]
-> When installing LED bulbs in the rear turn signals, the `FRA_H_*_IS_LED`
-> parameter may trigger the Check Engine Light. Check compatibility with
-> your REM firmware version.
+> При установке LED-ламп в задние поворотники параметр `FRA_H_*_IS_LED`
+> может вызвать Check Engine Light. Проверьте совместимость с вашей
+> версией прошивки REM.

@@ -1,63 +1,61 @@
-**English** | [Русский](FCW.ru.md)
-
 # FCW (Forward Collision Warning)
 
 > [!IMPORTANT]
-> **KAFAS2, ICM, KOMBI** — KAFAS2 = camera; ICM = chassis; KOMBI = display.
+> **KAFAS2, ICM, KOMBI** — KAFAS2 = камера; ICM = шасси; KOMBI = отображение.
 
 ---
 
-## Warning Parameters
+## Настройка параметров предупреждения
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KAFAS2 → 3060
-Parameters:
-- speed_thrv_fcw_acute_dynamic → 0A    // Speed threshold for the "acute" warning (default: 0F)
-- speed_thrv_fcw_advance_dynamic → 0A  // Threshold for the "advance" warning (default: 0F)
-- min_time_advance_warn → 0A           // Min. time before the early warning (default: 0F)
-- min_time_acute_warn → 0F             // Min. time for the acute warning (default: 14)
-- max_dist_acute → 55                  // Max. acute warning distance (default: 46)
+Блок: KAFAS2 → 3060
+Параметры:
+- speed_thrv_fcw_acute_dynamic → 0A    // Порог скорости «острого» предупреждения (default: 0F)
+- speed_thrv_fcw_advance_dynamic → 0A  // Порог «предварительного» предупреждения (default: 0F)
+- min_time_advance_warn → 0A           // Мин. время до раннего предупреждения (default: 0F)
+- min_time_acute_warn → 0F             // Мин. время для острого предупреждения (default: 14)
+- max_dist_acute → 55                  // Макс. дистанция острого предупреждения (default: 46)
 ```
 
 > [!NOTE]
-> `driver_warning` in the CAFD has a single option `default` (AB) —
-> it is a bit mask with no documented variants. The value `FF` is
-> undocumented and its effect is unconfirmed.
+> `driver_warning` в CAFD имеет единственную опцию `default` (AB) —
+> это битовая маска без описанных вариантов. Значение `FF` не
+> документировано, эффект не подтверждён.
 
 ---
 
-## TTC (Time-To-Collision) Parameters
+## Параметры TTC (Time-To-Collision)
 
-### Parameter settings for F-series
+### Настройка параметров для F-серии
 
 ```text
-ECU: KAFAS2 → 3070
-Parameters:
-- TTC_THRV_ADV_EARLY → 3C               // Early warning TTC (default: 30)
-- TTC_THRV_ACUTE_EARLY → 30             // Acute warning TTC (default: 20)
-- TTC_THRV_SHIFT_BRAKE_ACUTE_EARLY → 28 // TTC while braking, early (default: 1E)
-- TTC_THRV_SHIFT_BRAKE_ACUTE_LATE → 28  // TTC while braking, late (default: 1E)
+Блок: KAFAS2 → 3070
+Параметры:
+- TTC_THRV_ADV_EARLY → 3C               // TTC раннего предупреждения (default: 30)
+- TTC_THRV_ACUTE_EARLY → 30             // TTC острого предупреждения (default: 20)
+- TTC_THRV_SHIFT_BRAKE_ACUTE_EARLY → 28 // TTC при торможении, раннее (default: 1E)
+- TTC_THRV_SHIFT_BRAKE_ACUTE_LATE → 28  // TTC при торможении, позднее (default: 1E)
 ```
 
 > [!NOTE]
-> **Time-To-Collision** is the estimated time until a collision. The warning
-> fires when TTC drops below the threshold, so a larger value = an earlier
-> warning. Values are HEX.
+> **Time-To-Collision** — расчётное время до столкновения. Предупреждение
+> срабатывает, когда TTC опускается ниже порога, поэтому большее
+> значение = более раннее предупреждение. HEX-значения.
 
 ---
 
-## Notes and Troubleshooting
+## Замечания и важные моменты (Troubleshooting)
 
-| Problem / Error         | How to check / Solution                                  |
-| :---------------------- | :------------------------------------------------------- |
-| Warnings do not trigger | Check speed, distance and the FCW_CODING parameters      |
-| Too many false alarms   | Lower the TTC thresholds, revert values to default       |
-| KAFAS error             | Calibrate the camera, check that the windshield is clean |
+| Проблема / Ошибка                  | Как проверить настройку / Решение                     |
+| :--------------------------------- | :---------------------------------------------------- |
+| Предупреждения не срабатывают      | Проверить скорость, дистанцию, параметры FCW_CODING   |
+| Слишком частые ложные срабатывания | Уменьшить пороги TTC, вернуть значения к default      |
+| Ошибка в KAFAS                     | Выполнить калибровку камеры, проверить чистоту стекла |
 
 ---
 
 > [!WARNING]
-> Do not set the parameters too "early" — this will cause constant false
-> alarms. Change values gradually.
+> Не устанавливайте слишком «ранние» параметры — это приведёт к
+> постоянным ложным срабатываниям. Изменяйте значения постепенно.
