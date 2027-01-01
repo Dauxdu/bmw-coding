@@ -1,122 +1,125 @@
-# Video in Motion
+# Video in Motion (Видео и камеры в движении)
 
 > [!IMPORTANT]
-> **HU_NBT, HU_CIC** — HU_ENTRY не поддерживает Video in Motion.
-> G-series → HU_NBT_EVO / HU_MGU.
+> **HU_CIC, HU_NBT (ID4), HU_NBT2 (NBT Evo ID5/ID6), HU_MGU (ID7)** — разблокировка видео на ходу поддерживается только на старших головных устройствах (на базовых `HU_ENTRY` / `HU_ENTRYNAV` воспроизведение видео отсутствует на уровне железа).
 
 ---
 
-## Базовая разблокировка видео на ходу
+## Базовая разблокировка видео на ходу (VIM)
 
-### Настройка параметров для F-серии (HU_NBT)
+### Настройка параметров для HU_CIC (ранняя F-серия)
 
 ```text
-Блок: HU_NBT → 3000
+Блок: HU_CIC → 3000 (HMI)
 Параметры:
-- SPEEDLOCK_X_KMH_MIN → werte=FF               // Снять блокировку видео (мин. скорость)
-- SPEEDLOCK_X_KMH_MAX → werte=FF               // Снять блокировку видео (макс. скорость)
-- VIDEO_HANDBRAKE → nicht_aktiv                // Убрать требование ручника
-- VIDEO_FRONT_LOCKED → nicht_aktiv             // Убрать Front Lock
-- VIDEO_SPEEDLOCK_CONDITION → none             // Убрать условие скорости
-- SPEEDLOCK_FREISCHALTMENU → aktiv             // Меню разблокировки в Media
-- SERVICES_MESSAGES_SPEEDLOCK_CONDITION → none // Сообщения сервисов на ходу
-- OFFICE_MESSAGES_SPEEDLOCK_CONDITION → none   // Офисные сообщения на ходу
+- SPEEDLOCK_X_KMH_MIN → werte=FF         // Мин. скорость блокировки видео (FF = 255 км/ч, default: 03)
+- SPEEDLOCK_X_KMH_MAX → werte=FF         // Макс. скорость блокировки видео (FF = 255 км/ч, default: 08)
+- VIDEO_NUR_MIT_HANDBREMSE → nicht_aktiv // Разрешить видео без поднятого стояночного тормоза
 ```
 
-### Настройка параметров для F-серии (HU_CIC)
+### Настройка параметров для HU_NBT (ID4, F-серия)
 
 ```text
-Блок: HU_CIC → 3000
+Блок: HU_NBT → 3000 (HMI)
 Параметры:
-- SPEEDLOCK_X_KMH_MIN → werte=FF         // Снять блокировку видео (мин)
-- SPEEDLOCK_X_KMH_MAX → werte=FF         // Снять блокировку видео (макс)
-- VIDEO_NUR_MIT_HANDBREMSE → nicht_aktiv // Убрать требование ручника
+- SPEEDLOCK_X_KMH_MIN → werte=FF               // Снять блокировку видео по мин. скорости (default: 03)
+- SPEEDLOCK_X_KMH_MAX → werte=FF               // Снять блокировку видео по макс. скорости (default: 08)
+- VIDEO_HANDBRAKE → nicht_aktiv                // Убрать требование ручника (default: aktiv)
+- VIDEO_FRONT_LOCKED → nicht_aktiv             // Убрать блокировку переднего экрана (default: aktiv)
+- VIDEO_SPEEDLOCK_CONDITION → none             // Отключить проверку скорости для видео (default: handbrake_or_speed)
+- SPEEDLOCK_FREISCHALTMENU → aktiv             // Активировать скрытое сервисное меню Speedlock
+- SERVICES_MESSAGES_SPEEDLOCK_CONDITION → none // Разрешить чтение сервисных сообщений на ходу
+- OFFICE_MESSAGES_SPEEDLOCK_CONDITION → none   // Разрешить чтение офисных сообщений на ходу
 ```
 
-### Настройка параметров для G-серии
+### Настройка параметров для HU_NBT2 (NBT Evo ID5/ID6) и HU_MGU (G-серия)
 
 ```text
-Блок: HU_NBT_EVO → 3000
+Блок: HU_NBT2 / HU_MGU → 3000 (HMI)
 Параметры:
-- SPEEDLOCK_SPEEDVALUE_MIN → werte=1F   // Снять блокировку (G)
-- SPEEDLOCK_SPEEDVALUE_MAX → werte=3F   // Снять блокировку (G)
-- SPEEDLOCK_FREISCHALTMENU → aktiv      // Меню разблокировки (G)
-```
-
----
-
-## Альтернативный метод через меню (NBT)
-
-```text
-1. Толкнуть шайбу iDrive вверх (удерживать)
-2. Перейти: Media → Menu → Media → CD/MM
-3. Deactivate Speedlock → Yes
+- SPEEDLOCK_SPEEDVALUE_MIN → werte=1F   // Нижний порог скорости блокировки (HEX: 1F = 31 км/ч, или FF на старых прошивках)
+- SPEEDLOCK_SPEEDVALUE_MAX → werte=3F   // Верхний порог скорости блокировки (HEX: 3F = 63 км/ч, или FF на старых прошивках)
+- SPEEDLOCK_FREISCHALTMENU → aktiv      // Включить скрытое меню отключения блокировки (обязательно для свежих прошивок Evo/MGU)
 ```
 
 > [!NOTE]
-> Требует предварительной активации `SPEEDLOCK_FREISCHALTMENU → aktiv`.
+> На свежих прошивках **NBT Evo (ID5/ID6)** и **MGU (ID7)** простое кодирование `SPEEDLOCK_SPEEDVALUE_...` снимает блокировку только до **63 км/ч** (`werte=3F`). Для полного снятия блокировки на любой скорости необходимо активировать `SPEEDLOCK_FREISCHALTMENU = aktiv` и отключить лимит через скрытое меню iDrive (см. ниже).
 
 ---
 
-## Owner's Manual in Motion
+## Отключение блокировки через скрытое меню iDrive (для NBT Evo / MGU)
+
+```text
+1. Предварительно закодировать: SPEEDLOCK_FREISCHALTMENU → aktiv.
+2. Перейти в меню «Media» (или на главный экран) и зажать шайбу iDrive ВВЕРХ (от себя) — удерживать до конца комбинации.
+3. Не отпуская шайбу, последовательно нажать кнопки вокруг контроллера: MEDIA → MENU → MEDIA.
+4. Отпустить шайбу — на экране появится скрытое меню с пунктом «Speedlock».
+5. Выбрать «Deactivate Speedlock» → подтвердить «Yes».
+```
+
+> [!NOTE]
+> На некоторых версиях прошивок ID5/ID6/ID7 комбинация кнопок может быть `MAP → NAV → MAP` или `NAV → MAP → NAV` при удержании шайбы вверх. После активации настройка сохраняется до следующего обновления прошивки ГУ.
+
+---
+
+## Руководство пользователя на ходу (Owner's Manual in Motion)
 
 ### Настройка параметров для F-серии
 
 ```text
-Блок: HU_NBT → 3000
+Блок: HU_NBT / HU_NBT2 → 3000 (HMI)
 Параметры:
-- SL06_IBA_1 → nicht_aktiv // Руководство на ходу — Part 1 (default: aktiv)
-- SL07_IBA_2 → nicht_aktiv // Руководство на ходу — Part 2 (default: aktiv)
-- SL21_IBA_3 → nicht_aktiv // Руководство на ходу — Part 3 (default: aktiv)
+- SL06_IBA_1 → nicht_aktiv // Разблокировать встроенную инструкцию по эксплуатации на ходу — Part 1 (default: aktiv)
+- SL07_IBA_2 → nicht_aktiv // Разблокировать встроенную инструкцию на ходу — Part 2 (default: aktiv)
+- SL21_IBA_3 → nicht_aktiv // Разблокировать встроенную инструкцию на ходу — Part 3 (default: aktiv)
 ```
 
 ---
 
-## Камера в движении
+## Работа камер на любой скорости (Камера в движении)
 
 ### Настройка параметров для F-серии
 
 ```text
-Блок: REM/PMA
+Блок: REM / BDC_BODY / PMA → 3203 (PdcParkMasterVar)
 Параметры:
-- V_SCHWELLE_1 → werte=FF // Скорость отключения верхней камеры (FF = 255 км/ч, default: 24)
-- V_SCHWELLE_2 → werte=FF // Скорость отключения задней камеры (FF = 255 км/ч, default: 0F)
-- D_SCHWELLE_1 → werte=FF // Дистанция отключения верхней камеры (FF = 255 м, default: 32)
-- D_SCHWELLE_2 → werte=FF // Дистанция отключения задней камеры (FF = 255 м, default: 0A)
+- V_SCHWELLE_1 → werte=FF // Скорость автоотключения камер кругового обзора (HEX: FF = 255 км/ч, default: 24 = 36 км/ч)
+- V_SCHWELLE_2 → werte=FF // Скорость автоотключения камеры заднего вида (HEX: FF = 255 км/ч, default: 0F = 15 км/ч)
+- D_SCHWELLE_1 → werte=FF // Дистанция автоотключения камер кругового обзора (HEX: FF = 255 м, default: 32 = 50 м)
+- D_SCHWELLE_2 → werte=FF // Дистанция автоотключения камеры заднего вида (HEX: FF = 255 м, default: 0A = 10 м)
 
 Блок: TRSVC → 3000
 Параметры:
-- SV_Activate_Speed_Limit → werte=FF   // Боковая камера на любой скорости — Part 1
-- SV_Deactivate_Speed_Limit → werte=FF // Боковая камера на любой скорости — Part 2
+- SV_Activate_Speed_Limit → werte=FF   // Макс. скорость включения боковых камер бампера Side View (default: 0F)
+- SV_Deactivate_Speed_Limit → werte=FF // Макс. скорость отключения боковых камер Side View (default: 0F)
 ```
 
 ---
 
-## Камера при откате назад
+## Автовключение камеры при откате назад
 
 ### Настройка параметров для F-серии
 
 ```text
-Блок: PMA
+Блок: PMA → 3000
 Параметры:
-- AKT_RUECKWAERTSROLLEN → aktiv // Камера включается при откате назад без включения R
+- AKT_RUECKWAERTSROLLEN → aktiv // Включать камеру заднего вида при откате автомобиля назад без перевода селектора в R (default: nicht_aktiv)
 ```
 
 > [!NOTE]
-> Блок PMA есть только с парковочным ассистентом.
+> Блок **PMA** (Parking Maneuvering Assistant) присутствует только в автомобилях, оснащённых ассистентом парковки (опция **SA 5DP**).
 
 ---
 
 ## Замечания и важные моменты (Troubleshooting)
 
-| Проблема / Ошибка                | Как проверить настройку / Решение                   |
-| :------------------------------- | :-------------------------------------------------- |
-| Видео всё ещё блокируется        | Проверить все параметры SPEEDLOCK, перезагрузить ГУ |
-| Чёрный экран при воспроизведении | Проверить формат видео, кодек, разрешение           |
-| Камера отключается на скорости   | Проверить V_SCHWELLE_1/2, D_SCHWELLE_1/2 в REM/PMA  |
+| Проблема / Ошибка                                       | Как проверить настройку / Решение                                                                                                                  |
+| :------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Видео отключается при наборе 63 км/ч (на NBT Evo / MGU) | На прошивках ID5/ID6/ID7 одного кодирования недостаточно — открыть скрытое меню через `SPEEDLOCK_FREISCHALTMENU` и нажать **Deactivate Speedlock** |
+| Видео с флешки не запускается вообще                    | Проверить включение `API_USB_VIDEO = both` и совместимость кодека (H.264 / MP4, без H.265 и 4K)                                                    |
+| Камера заднего вида всё равно выключается на скорости   | Проверить наличие отдельного блока `PMA` (если есть автопарковщик, параметры `V_SCHWELLE_2` / `D_SCHWELLE_2` нужно менять в `PMA`, а не в `REM`)   |
 
 ---
 
 > [!WARNING]
-> Просмотр видео водителем во время движения запрещён ПДД в
-> большинстве стран. Используйте функцию только для пассажиров.
+> Просмотр видео водителем во время движения запрещён ПДД большинства стран и отвлекает от дороги. Используйте функцию исключительно для пассажиров.

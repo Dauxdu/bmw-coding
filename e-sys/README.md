@@ -64,16 +64,10 @@
 
 - [Приборная панель](02-Codings/Instrument-Cluster.md)
 
-## 03 — Функции
+## 03 — Справочник
 
-- [Функции комфорта](03-Features/Comfort-Features.md)
-- [Функции безопасности](03-Features/Safety-Features.md)
-- [Спортивные функции](03-Features/Sport-Features.md)
-
-## 04 — Справочник
-
-- [Интервалы обслуживания](04-Reference/Service-Intervals.md)
-- [Коды серий BMW](04-Reference/Vehicle-Series-Codes.md)
+- [Интервалы обслуживания](03-Reference/Service-Intervals.md)
+- [Коды серий BMW](03-Reference/Vehicle-Series-Codes.md)
 
 ---
 
